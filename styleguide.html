@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PATO Design System</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Styleguide-only layout */
+    .sg-section { padding-block: 56px; border-bottom: 1px solid var(--line); }
+    .sg-section > .container > h2 { margin-bottom: 8px; }
+    .sg-section > .container > p { color: var(--ink-700); margin-bottom: 32px; max-width: 70ch; }
+    .swatches { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .swatch { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: #fff; }
+    .swatch__color { height: 88px; }
+    .swatch__meta { padding: 12px 14px; font-size: 13px; line-height: 1.4; }
+    .swatch__meta b { display: block; font-size: 14px; }
+    .swatch__meta code { color: var(--ink-500); }
+    .type-row { display: grid; gap: 4px 32px; padding: 20px 0; border-top: 1px solid var(--line); }
+    @media (min-width: 900px) { .type-row { grid-template-columns: 220px 1fr; align-items: baseline; } }
+    .type-row code { font-size: 13px; color: var(--ink-500); }
+    .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 24px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); }
+    .demo-row--dark { background: var(--green-900); border-color: var(--green-900); }
+    .demo-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .rules { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .rule { padding: 20px; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); font-size: 15px; }
+    .rule b { display: block; font-family: var(--font-head); margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html"><img src="images/pato-logo.png" alt="PATO" width="181" height="62"></a>
+      <span class="badge badge--gold">Design system v1.0</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="sg-section">
+      <div class="container">
+        <p class="eyebrow">PATO website</p>
+        <h1 class="h1" style="margin:12px 0 16px">Design system</h1>
+        <p class="lead" style="max-width:62ch">Colors, type, buttons, cards and form elements used across every page. All values are CSS variables in <code>css/styles.css</code>, so change a token once and it updates everywhere.</p>
+      </div>
+    </section>
+
+    <!-- COLORS -->
+    <section class="sg-section">
+      <div class="container">
+        <h2 class="h2">Colour</h2>
+        <p>Deep green is the brand and the main action colour. Gold is the accent for highlights, badges and the most important call to action. Gold is never used for text on white because it fails contrast.</p>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch__color" style="background:#0E6B3A"></div><div class="swatch__meta"><b>Green 700 · Primary</b><code>--green-700 #0E6B3A</code><br>6.6:1 on white ✓</div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#0A5530"></div><div class="swatch__meta"><b>Green 800 · Hover</b><code>--green-800 #0A5530</code></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#04261A"></div><div class="swatch__meta"><b>Green 950 · Footer</b><code>--green-950 #04261A</code></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#EEF7F1"></div><div class="swatch__meta"><b>Green 50 · Tint</b><code>--green-50 #EEF7F1</code></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#E8B63A"></div><div class="swatch__meta"><b>Gold 500 · Accent</b><code>--gold-500 #E8B63A</code><br>Use with ink text (9.6:1)</div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#FBF2DA"></div><div class="swatch__meta"><b>Gold 100 · Tint</b><code>--gold-100 #FBF2DA</code></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#12171C"></div><div class="swatch__meta"><b>Ink 900 · Text</b><code>--ink-900 #12171C</code></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#36414B"></div><div class="swatch__meta"><b>Ink 700 · Body 2</b><code>--ink-700 #36414B</code></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#5D6973"></div><div class="swatch__meta"><b>Ink 500 · Muted</b><code>--ink-500 #5D6973</code><br>5.6:1 on white ✓</div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#FAF9F5"></div><div class="swatch__meta"><b>Off-white · Page</b><code>--bg #FAF9F5</code></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#F3F2EC"></div><div class="swatch__meta"><b>Sand · Alt section</b><code>--bg-alt #F3F2EC</code></div></div>
+          <div class="swatch"><div class="swatch__color" style="background:#E4E8E5"></div><div class="swatch__meta"><b>Line · Borders</b><code>--line #E4E8E5</code></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPE -->
+    <section class="sg-section">
+      <div class="container">
+        <h2 class="h2">Typography</h2>
+        <p><strong>Poppins</strong> (500 to 700) for headings, buttons and navigation. <strong>Inter</strong> (400 to 600) for body text and forms. Sizes are fluid: they scale smoothly from phone to desktop. Body text is never smaller than 16px.</p>
+        <div class="type-row"><code>Display · 36→68px · Poppins 700</code><span class="display">Explore Pakistan</span></div>
+        <div class="type-row"><code>H1 · 32→52px · Poppins 700</code><span class="h1">Find a PATO member</span></div>
+        <div class="type-row"><code>H2 · 28→44px · Poppins 700</code><span class="h2">How can we help you?</span></div>
+        <div class="type-row"><code>H3 · 19→23px · Poppins 600</code><span class="h3">Overseas tour operators</span></div>
+        <div class="type-row"><code>Eyebrow · 13px · Inter 600 caps</code><span class="eyebrow">Where to go in Pakistan</span></div>
+        <div class="type-row"><code>Lead · 17→20px · Inter 400</code><span class="lead">Every PATO member is a licensed tour operator held to one code of conduct.</span></div>
+        <div class="type-row"><code>Body · 16px / 1.6 · Inter 400</code><span>Membership is open to registered, licensed tour operators only, so the company you book is accountable for your trip.</span></div>
+        <div class="type-row"><code>Small · 14px · Inter 400</code><span class="small muted">Checked against the current PATO register</span></div>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section class="sg-section">
+      <div class="container">
+        <h2 class="h2">Buttons &amp; links</h2>
+        <p>Pill-shaped, at least 48px tall (easy to tap). Use <b>one</b> gold button per view for the most important action. Arrow icons nudge right on hover.</p>
+        <div class="stack" style="--stack:16px">
+          <div class="demo-row">
+            <a class="btn btn--primary" href="#">Primary</a>
+            <a class="btn btn--accent" href="#">Accent / main CTA <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--outline" href="#">Outline</a>
+            <a class="btn btn--primary btn--sm" href="#">Small</a>
+            <a class="btn btn--accent btn--lg" href="#">Large</a>
+            <a class="link-arrow" href="#">Text link <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="demo-row demo-row--dark">
+            <a class="btn btn--accent" href="#">Accent on dark</a>
+            <a class="btn btn--ghost-light" href="#">Ghost light</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BADGES -->
+    <section class="sg-section">
+      <div class="container">
+        <h2 class="h2">Badges, chips &amp; trust signals</h2>
+        <p>The verified badge appears on every member card, profile and verify result.</p>
+        <div class="demo-row">
+          <span class="badge badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PATO verified</span>
+          <span class="badge">Trekking</span>
+          <span class="badge badge--gold">Event</span>
+          <span class="badge badge--neutral">Notice</span>
+          <span class="badge badge--danger">Expired</span>
+          <button class="chip" aria-pressed="true" type="button">All cities</button>
+          <button class="chip" aria-pressed="false" type="button">Lahore</button>
+          <span class="ph-note">Placeholder marker</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section class="sg-section">
+      <div class="container">
+        <h2 class="h2">Cards</h2>
+        <p>20px radius, 1px border, soft shadow. Hover lifts 4px and deepens the shadow. The whole card is clickable through one real link in the title.</p>
+        <div class="demo-grid">
+          <article class="card card--hover">
+            <div class="card__media"><img src="images/destinations/punjab.webp" alt="" loading="lazy" width="720" height="480"></div>
+            <div class="card__body">
+              <span class="badge badge--gold" style="align-self:flex-start">Event</span>
+              <h3 class="card__title"><a href="#">Media card</a></h3>
+              <p class="muted">Used for news, destinations and downloads.</p>
+            </div>
+          </article>
+          <article class="card card--hover">
+            <div class="card__body">
+              <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.2 3 14.8 0 18"/><path d="M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
+              <h3 class="card__title"><a href="#">Icon card</a></h3>
+              <p class="muted">Used for audience paths, benefits and features.</p>
+            </div>
+          </article>
+          <article class="card card--hover">
+            <div class="card__body">
+              <div style="display:flex;gap:14px;align-items:center">
+                <span class="icon-tile" style="font-family:var(--font-head);font-weight:700">KT</span>
+                <div><h3 class="card__title" style="font-size:1.125rem"><a href="#">Member card</a></h3><span class="small muted">Islamabad · ICT</span></div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge--verified">PATO verified</span><span class="badge">Trekking</span></div>
+              <p class="small muted">Used in the directory (designed in the next round).</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMS -->
+    <section class="sg-section">
+      <div class="container">
+        <h2 class="h2">Form elements</h2>
+        <p>52px tall inputs with 16px text (stops phones from zooming in). Every input has a visible label. Errors are shown in text, not only in colour.</p>
+        <div class="demo-grid">
+          <div class="field"><label class="label" for="sg1">Company name</label><input class="input" id="sg1" placeholder="e.g. Karakoram Trails"><span class="hint">As it appears on your licence</span></div>
+          <div class="field"><label class="label" for="sg2">City</label><select class="select" id="sg2"><option>Islamabad</option><option>Lahore</option></select></div>
+          <div class="field"><label class="label" for="sg3">Licence number</label><input class="input" id="sg3" aria-invalid="true" value="DTS/"><span class="error-text">Please enter your full licence number.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section class="sg-section">
+      <div class="container">
+        <h2 class="h2">Spacing, shape &amp; motion</h2>
+        <p>Consistent rules keep every page feeling like one site.</p>
+        <div class="rules">
+          <div class="rule"><b>Spacing</b>4px base: 8 · 12 · 16 · 24 · 32 · 48 · 64. Sections get 64px of padding on phones and 120px on desktop.</div>
+          <div class="rule"><b>Radius</b>10 (small), 14 (inputs), 20 (cards), 28 (panels), pill (buttons and chips).</div>
+          <div class="rule"><b>Shadows</b>sm for resting cards, md on hover, lg for floating panels such as the hero search.</div>
+          <div class="rule"><b>Layout</b>1240px max width. Side gutter: 16px phone, 24px tablet, 40px desktop. Mobile-first breakpoints at 640, 900 and 1200px.</div>
+          <div class="rule"><b>Motion</b>Content stays in place while scrolling (no fly-in effects). Motion is limited to hover feedback and the hero video, and it is switched off for users who prefer reduced motion.</div>
+          <div class="rule"><b>Accessibility</b>A gold focus ring on every interactive element, a skip link, 44px+ tap targets and WCAG AA contrast.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,234 @@
+{
+  "_comment": "SAMPLE DATA — fictional companies for design/testing only. Replace with PATO's real member register. Dates are ISO (YYYY-MM-DD). status: active | expired | suspended.",
+  "updated": "2026-10-01",
+  "members": [
+    {
+      "id": "PATO-0142",
+      "licenceNo": "DTS/ISB/2011/0458",
+      "name": "Karakoram Trails & Expeditions",
+      "city": "Islamabad",
+      "province": "Islamabad Capital Territory",
+      "tourTypes": [
+        "Trekking",
+        "Mountaineering"
+      ],
+      "memberSince": 2011,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@karakoramtrailsand.example",
+      "website": "https://karakoramtrailsand.example",
+      "logo": null,
+      "summary": "[Sample] Karakoram Trails & Expeditions is a licensed tour operator based in Islamabad, specialising in trekking and mountaineering."
+    },
+    {
+      "id": "PATO-0087",
+      "licenceNo": "DTS/LHR/2004/0213",
+      "name": "Walled City Heritage Tours",
+      "city": "Lahore",
+      "province": "Punjab",
+      "tourTypes": [
+        "Culture & heritage",
+        "Religious tourism"
+      ],
+      "memberSince": 2004,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@walledcityheritage.example",
+      "website": "https://walledcityheritage.example",
+      "logo": null,
+      "summary": "[Sample] Walled City Heritage Tours is a licensed tour operator based in Lahore, specialising in culture & heritage and religious tourism."
+    },
+    {
+      "id": "PATO-0231",
+      "licenceNo": "DTS/GLT/2016/0077",
+      "name": "Hunza Valley Journeys",
+      "city": "Gilgit",
+      "province": "Gilgit-Baltistan",
+      "tourTypes": [
+        "Trekking",
+        "Family holidays"
+      ],
+      "memberSince": 2016,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@hunzavalleyjourney.example",
+      "website": "https://hunzavalleyjourney.example",
+      "logo": null,
+      "summary": "[Sample] Hunza Valley Journeys is a licensed tour operator based in Gilgit, specialising in trekking and family holidays."
+    },
+    {
+      "id": "PATO-0198",
+      "licenceNo": "DTS/SKD/2014/0031",
+      "name": "Baltoro Mountain Services",
+      "city": "Skardu",
+      "province": "Gilgit-Baltistan",
+      "tourTypes": [
+        "Mountaineering",
+        "Adventure"
+      ],
+      "memberSince": 2014,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@baltoromountainser.example",
+      "website": "https://baltoromountainser.example",
+      "logo": null,
+      "summary": "[Sample] Baltoro Mountain Services is a licensed tour operator based in Skardu, specialising in mountaineering and adventure."
+    },
+    {
+      "id": "PATO-0056",
+      "licenceNo": "DTS/KHI/1999/0102",
+      "name": "Indus Coast Holidays",
+      "city": "Karachi",
+      "province": "Sindh",
+      "tourTypes": [
+        "Family holidays",
+        "Culture & heritage"
+      ],
+      "memberSince": 1999,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@induscoastholidays.example",
+      "website": "https://induscoastholidays.example",
+      "logo": null,
+      "summary": "[Sample] Indus Coast Holidays is a licensed tour operator based in Karachi, specialising in family holidays and culture & heritage."
+    },
+    {
+      "id": "PATO-0263",
+      "licenceNo": "DTS/PEW/2018/0049",
+      "name": "Khyber Gateway Travels",
+      "city": "Peshawar",
+      "province": "Khyber Pakhtunkhwa",
+      "tourTypes": [
+        "Culture & heritage",
+        "Adventure"
+      ],
+      "memberSince": 2018,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@khybergatewaytrave.example",
+      "website": "https://khybergatewaytrave.example",
+      "logo": null,
+      "summary": "[Sample] Khyber Gateway Travels is a licensed tour operator based in Peshawar, specialising in culture & heritage and adventure."
+    },
+    {
+      "id": "PATO-0115",
+      "licenceNo": "DTS/ISB/2008/0390",
+      "name": "Margalla Tours & Travel",
+      "city": "Islamabad",
+      "province": "Islamabad Capital Territory",
+      "tourTypes": [
+        "Family holidays",
+        "Religious tourism"
+      ],
+      "memberSince": 2008,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@margallatoursandtr.example",
+      "website": "https://margallatoursandtr.example",
+      "logo": null,
+      "summary": "[Sample] Margalla Tours & Travel is a licensed tour operator based in Islamabad, specialising in family holidays and religious tourism."
+    },
+    {
+      "id": "PATO-0277",
+      "licenceNo": "DTS/SWT/2019/0018",
+      "name": "Swat Valley Adventures",
+      "city": "Mingora",
+      "province": "Khyber Pakhtunkhwa",
+      "tourTypes": [
+        "Adventure",
+        "Family holidays"
+      ],
+      "memberSince": 2019,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@swatvalleyadventur.example",
+      "website": "https://swatvalleyadventur.example",
+      "logo": null,
+      "summary": "[Sample] Swat Valley Adventures is a licensed tour operator based in Mingora, specialising in adventure and family holidays."
+    },
+    {
+      "id": "PATO-0164",
+      "licenceNo": "DTS/QTA/2012/0011",
+      "name": "Balochistan Discovery Tours",
+      "city": "Quetta",
+      "province": "Balochistan",
+      "tourTypes": [
+        "Culture & heritage",
+        "Adventure"
+      ],
+      "memberSince": 2012,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@balochistandiscove.example",
+      "website": "https://balochistandiscove.example",
+      "logo": null,
+      "summary": "[Sample] Balochistan Discovery Tours is a licensed tour operator based in Quetta, specialising in culture & heritage and adventure."
+    },
+    {
+      "id": "PATO-0209",
+      "licenceNo": "DTS/LHR/2015/0377",
+      "name": "Five Rivers Travel Co.",
+      "city": "Lahore",
+      "province": "Punjab",
+      "tourTypes": [
+        "Culture & heritage",
+        "Family holidays"
+      ],
+      "memberSince": 2015,
+      "validUntil": "2026-06-30",
+      "status": "expired",
+      "phone": "+92 300 0000000",
+      "email": "info@fiveriverstravelco.example",
+      "website": "https://fiveriverstravelco.example",
+      "logo": null,
+      "summary": "[Sample] Five Rivers Travel Co. is a licensed tour operator based in Lahore, specialising in culture & heritage and family holidays."
+    },
+    {
+      "id": "PATO-0301",
+      "licenceNo": "DTS/GLT/2021/0102",
+      "name": "Fairy Meadows Camping Co.",
+      "city": "Gilgit",
+      "province": "Gilgit-Baltistan",
+      "tourTypes": [
+        "Trekking",
+        "Adventure"
+      ],
+      "memberSince": 2021,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@fairymeadowscampin.example",
+      "website": "https://fairymeadowscampin.example",
+      "logo": null,
+      "summary": "[Sample] Fairy Meadows Camping Co. is a licensed tour operator based in Gilgit, specialising in trekking and adventure."
+    },
+    {
+      "id": "PATO-0099",
+      "licenceNo": "DTS/KHI/2006/0187",
+      "name": "Sindh Heritage Trails",
+      "city": "Karachi",
+      "province": "Sindh",
+      "tourTypes": [
+        "Culture & heritage",
+        "Religious tourism"
+      ],
+      "memberSince": 2006,
+      "validUntil": "2027-06-30",
+      "status": "active",
+      "phone": "+92 300 0000000",
+      "email": "info@sindhheritagetrail.example",
+      "website": "https://sindhheritagetrail.example",
+      "logo": null,
+      "summary": "[Sample] Sindh Heritage Trails is a licensed tour operator based in Karachi, specialising in culture & heritage and religious tourism."
+    }
+  ]
+}

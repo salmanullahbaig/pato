@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.pato.org.pk/sitemap.xml

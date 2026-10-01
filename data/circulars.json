@@ -1,0 +1,45 @@
+{
+  "_comment": "SAMPLE CIRCULARS — replace with real files placed in /downloads/. topic: membership | licensing | events | safety | general.",
+  "circulars": [
+    {
+      "id": "C-2026-14",
+      "title": "AGM 2026 — notice and agenda",
+      "topic": "membership",
+      "date": "2026-09-24",
+      "file": "downloads/[placeholder]-agm-2026.pdf",
+      "size": "220 KB"
+    },
+    {
+      "id": "C-2026-11",
+      "title": "Updated documents required for licence renewal",
+      "topic": "licensing",
+      "date": "2026-07-15",
+      "file": "downloads/[placeholder]-licence-renewal.pdf",
+      "size": "340 KB"
+    },
+    {
+      "id": "C-2026-07",
+      "title": "Summer season safety guidelines — northern areas",
+      "topic": "safety",
+      "date": "2026-05-02",
+      "file": "downloads/[placeholder]-safety-2026.pdf",
+      "size": "1.1 MB"
+    },
+    {
+      "id": "C-2025-19",
+      "title": "Membership fee schedule 2025–26",
+      "topic": "membership",
+      "date": "2025-11-10",
+      "file": "downloads/[placeholder]-fees-2025.pdf",
+      "size": "150 KB"
+    },
+    {
+      "id": "C-2025-12",
+      "title": "Trade fair participation — expression of interest",
+      "topic": "events",
+      "date": "2025-08-01",
+      "file": "downloads/[placeholder]-trade-fair.pdf",
+      "size": "180 KB"
+    }
+  ]
+}

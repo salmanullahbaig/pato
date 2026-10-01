@@ -1,0 +1,45 @@
+{
+  "_comment": "SAMPLE POSTS — replace with real PATO news. To add a post: copy one object, give it a unique id (used in the URL), set date (YYYY-MM-DD). Newest date appears first automatically. category: news | event | notice. image is optional.",
+  "posts": [
+    {
+      "id": "agm-2026-notice",
+      "category": "notice",
+      "date": "2026-09-24",
+      "title": "Annual General Meeting 2026: notice to all members",
+      "excerpt": "The AGM will be held in Islamabad. Members are asked to confirm attendance and submit agenda items by the deadline in the circular.",
+      "image": "images/destinations/punjab.webp",
+      "imageAlt": "Historic courtyard in Punjab",
+      "body": "[Full post text]"
+    },
+    {
+      "id": "gb-safety-briefing-2026",
+      "category": "event",
+      "date": "2026-09-12",
+      "title": "Autumn safety briefing for Gilgit-Baltistan trekking operators",
+      "excerpt": "A half-day session in Gilgit on weather, rescue coordination and permit updates ahead of the shoulder season.",
+      "image": "images/destinations/gilgit-baltistan.webp",
+      "imageAlt": "Snow-covered peaks of the Karakoram",
+      "body": "[Full post text]"
+    },
+    {
+      "id": "online-membership-launch",
+      "category": "news",
+      "date": "2026-09-03",
+      "title": "Membership applications now accepted online",
+      "excerpt": "Licensed operators can now apply to join PATO through the new website, upload documents and track their application.",
+      "image": "images/destinations/khyber-pakhtunkhwa.webp",
+      "imageAlt": "Green valley in Khyber Pakhtunkhwa",
+      "body": "[Full post text]"
+    },
+    {
+      "id": "sindh-heritage-famtrip",
+      "category": "event",
+      "date": "2026-08-20",
+      "title": "Familiarisation trip: Sindh heritage circuit",
+      "excerpt": "Members are invited on a four-day familiarisation trip covering Thatta, Makli and Mohenjo-daro.",
+      "image": "images/destinations/sindh.webp",
+      "imageAlt": "Heritage site in Sindh",
+      "body": "[Full post text]"
+    }
+  ]
+}
