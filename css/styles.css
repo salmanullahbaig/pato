@@ -337,10 +337,21 @@ body.nav-open { overflow: hidden; }
 .footer-contact div { display: flex; gap: 12px; align-items: flex-start; }
 .footer-contact svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; color: var(--gold-500); }
 
-.socials { display: flex; gap: var(--sp-2); margin-top: var(--sp-5); }
-.socials a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); transition: background-color .2s, border-color .2s; }
-.socials a:hover { background: var(--gold-500); border-color: var(--gold-500); color: var(--green-950); }
-.socials svg { width: 18px; height: 18px; }
+/* Social icons in each network's official brand colour */
+.socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--sp-5); }
+.socials a {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--brand); color: #fff;
+  box-shadow: 0 4px 12px -4px rgba(0,0,0,.45);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s;
+}
+.socials a:hover { color: #fff; transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 10px 20px -6px rgba(0,0,0,.55); text-decoration: none; }
+.socials svg { width: 20px; height: 20px; }
+.social--fb { --brand: #1877F2; }
+.social--ig { --brand: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
+.social--in { --brand: #0A66C2; }
+.social--yt { --brand: #FF0000; }
+.social--wa { --brand: #25D366; }
 
 .newsletter { display: grid; gap: var(--sp-3); }
 .newsletter__row { display: flex; flex-direction: column; gap: var(--sp-2); }
