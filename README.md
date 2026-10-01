@@ -20,8 +20,10 @@ Any static host works (Netlify, Cloudflare Pages, GitHub Pages, cPanel).
     data/members.json     Member register (used by directory, profiles, verify)
     data/news.json        News, events and notices
     data/circulars.json   Circulars & downloads
-    images/               WebP + JPG fallbacks
+    images/               WebP + JPG fallbacks (incl. video posters)
+    videos/               Hero (desktop 16:9 + mobile 9:16) and help-card loops
     docs/SITEMAP.md       Site map and navigation
+    docs/CREDITS.md       Sources and licence for stock video footage
     sitemap.xml, robots.txt
 
 ## Staff: adding a news post

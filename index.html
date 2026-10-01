@@ -116,19 +116,19 @@
     <section class="hero" aria-labelledby="hero-title">
       <!-- Hero media: a still image paints instantly (fast LCP); the looping video fades in
            over it once it can play. Phones in portrait get a 9:16 video, everything else 16:9.
-           PLACEHOLDER VIDEO: generated from the proposal photos. Replace videos/hero-*.mp4
-           with licensed drone footage (keep both files under ~3 MB, no audio, 15-25 s loop). -->
+           Footage: free Pexels stock clips (see docs/CREDITS.md), cut into a 21 s seamless loop.
+           To replace: keep both files under ~3 MB, no audio, 15-25 s. -->
       <div class="hero__media">
         <picture>
           <source media="(max-width: 767px) and (orientation: portrait)" type="image/webp" srcset="images/hero-poster-mobile.webp">
           <source media="(max-width: 767px) and (orientation: portrait)" srcset="images/hero-poster-mobile.jpg">
           <source type="image/webp" srcset="images/hero-poster.webp">
-          <img src="images/hero-poster.jpg" alt="K2, the world's second-highest mountain, rising above the Karakoram glaciers" width="1280" height="720" fetchpriority="high">
+          <img src="images/hero-poster.jpg" alt="Autumn colours in the Hunza Valley beneath the Karakoram mountains" width="1280" height="720" fetchpriority="high">
         </picture>
         <video class="hero__video" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"
                data-src-mobile="videos/hero-mobile.mp4" data-src-desktop="videos/hero-desktop.mp4"></video>
       </div>
-      <button class="hero__pause" type="button" aria-pressed="false" aria-label="Pause background video" hidden>
+      <button class="hero__pause" type="button" aria-pressed="false" aria-label="Pause background videos" hidden>
         <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
         <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
       </button>
@@ -258,12 +258,13 @@
           <p class="section-head__intro" style="max-width:46ch">Whether you’re planning a trip, looking for a partner in Pakistan or running a tour company, start with the path that fits you.</p>
         </div>
 
-        <!-- PLACEHOLDER IMAGES: these reuse the destination photos. Replace with
-             subject photos (members' meeting, partner handshake, official event, travellers). -->
+        <!-- Card videos: free Pexels stock footage (see docs/CREDITS.md). Each card shows a
+             still poster first; the short silent loop plays only while the card is on screen. -->
         <div class="help-grid">
           <!-- Members -->
           <article class="card card--hover help-card">
-            <picture class="help-card__bg"><source type="image/webp" srcset="images/destinations/punjab.webp"><img src="images/destinations/punjab.jpg" alt="" width="720" height="480" loading="lazy" decoding="async"></picture>
+            <picture class="help-card__bg"><source type="image/webp" srcset="images/help/members.webp"><img src="images/help/members.jpg" alt="" width="480" height="720" loading="lazy" decoding="async"></picture>
+            <video class="help-card__video" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-src="videos/help-members.mp4"></video>
             <div class="card__body">
               <span class="icon-tile icon-tile--dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.4.2 4.2 1.9 4.9 4.9"/></svg></span>
               <h3 class="card__title"><a href="membership.html">PATO members</a></h3>
@@ -277,7 +278,8 @@
 
           <!-- Overseas operators -->
           <article class="card card--hover help-card">
-            <picture class="help-card__bg"><source type="image/webp" srcset="images/destinations/gilgit-baltistan.webp"><img src="images/destinations/gilgit-baltistan.jpg" alt="" width="720" height="480" loading="lazy" decoding="async"></picture>
+            <picture class="help-card__bg"><source type="image/webp" srcset="images/help/overseas.webp"><img src="images/help/overseas.jpg" alt="" width="480" height="720" loading="lazy" decoding="async"></picture>
+            <video class="help-card__video" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-src="videos/help-overseas.mp4"></video>
             <div class="card__body">
               <span class="icon-tile icon-tile--dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.2 3 14.8 0 18"/><path d="M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
               <h3 class="card__title"><a href="members.html">Overseas tour operators</a></h3>
@@ -291,7 +293,8 @@
 
           <!-- Associations & government -->
           <article class="card card--hover help-card">
-            <picture class="help-card__bg"><source type="image/webp" srcset="images/destinations/sindh.webp"><img src="images/destinations/sindh.jpg" alt="" width="720" height="480" loading="lazy" decoding="async"></picture>
+            <picture class="help-card__bg"><source type="image/webp" srcset="images/help/associations.webp"><img src="images/help/associations.jpg" alt="" width="480" height="720" loading="lazy" decoding="async"></picture>
+            <video class="help-card__video" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-src="videos/help-associations.mp4"></video>
             <div class="card__body">
               <span class="icon-tile icon-tile--dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10M9.5 21V10M14.5 21V10M19 21V10"/><path d="M2 10l10-6 10 6"/></svg></span>
               <h3 class="card__title"><a href="about.html">Associations &amp; government</a></h3>
@@ -305,7 +308,8 @@
 
           <!-- Travellers -->
           <article class="card card--hover help-card">
-            <picture class="help-card__bg"><source type="image/webp" srcset="images/destinations/khyber-pakhtunkhwa.webp"><img src="images/destinations/khyber-pakhtunkhwa.jpg" alt="" width="720" height="480" loading="lazy" decoding="async"></picture>
+            <picture class="help-card__bg"><source type="image/webp" srcset="images/help/travellers.webp"><img src="images/help/travellers.jpg" alt="" width="480" height="720" loading="lazy" decoding="async"></picture>
+            <video class="help-card__video" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-src="videos/help-travellers.mp4"></video>
             <div class="card__body">
               <span class="icon-tile icon-tile--dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9z"/><circle cx="17" cy="5.5" r="2"/></svg></span>
               <h3 class="card__title"><a href="traveller-guide.html">Travellers</a></h3>

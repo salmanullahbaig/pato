@@ -17,52 +17,62 @@
   };
   var CATEGORY = { news: ['News', 'badge--verified'], event: ['Event', 'badge--gold'], notice: ['Notice', 'badge--neutral'] };
 
-  /* 0. HERO VIDEO =========================================================
-     - Portrait phones get the 9:16 file, everything else the 16:9 file
+  /* 0. BACKGROUND VIDEOS (hero + "How can we help" cards) ================
+     - Hero: portrait phones get the 9:16 file, everything else 16:9
+     - Each video loads only when it nears the screen and pauses when it
+       leaves, so off-screen clips never use data or battery
      - Skipped for reduced-motion users and Data Saver / 2G connections
        (the still poster image stays, so nothing looks broken)
-     - Pauses while the hero is off-screen to save battery and data      */
-  var video = document.querySelector('.hero__video');
+     - The pause button in the hero pauses/resumes ALL background videos  */
+  var conn = navigator.connection || {};
+  var skipVideo = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                  conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  var heroVideo = document.querySelector('.hero__video');
   var pauseBtn = document.querySelector('.hero__pause');
-  if (video) {
-    var conn = navigator.connection || {};
-    var skip = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-               conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
-    var portrait = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
-    var userPaused = false;
+  var portrait = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
+  var userPaused = false;
+  var bgVideos = [];   // { el, visible }
 
-    var pickSource = function () {
-      var src = video.getAttribute(portrait.matches ? 'data-src-mobile' : 'data-src-desktop');
-      if (video.getAttribute('src') === src) return;
-      video.classList.remove('is-playing');
-      video.src = src;
-      video.load();
-      if (!userPaused) video.play().catch(function () {}); // autoplay can be refused; poster stays
-    };
+  function srcFor(el) {
+    if (el === heroVideo) return el.getAttribute(portrait.matches ? 'data-src-mobile' : 'data-src-desktop');
+    return el.getAttribute('data-src');
+  }
+  function sync(v) {
+    var want = srcFor(v.el);
+    if (v.visible && v.el.getAttribute('src') !== want) {   // first load, or phone rotated
+      v.el.classList.remove('is-playing');
+      v.el.src = want;
+    }
+    if (v.visible && !userPaused) v.el.play().catch(function () {}); // autoplay may be refused; poster stays
+    else if (v.el.getAttribute('src')) v.el.pause();
+  }
 
-    if (!skip) {
-      video.addEventListener('playing', function () {
-        video.classList.add('is-playing');
+  if (!skipVideo) {
+    document.querySelectorAll('.hero__video, .help-card__video').forEach(function (el) {
+      var v = { el: el, visible: false };
+      bgVideos.push(v);
+      el.addEventListener('playing', function () {
+        el.classList.add('is-playing');
         if (pauseBtn) pauseBtn.hidden = false;
       });
-      pickSource();
-      // Rotating the phone switches between portrait and landscape files
-      if (portrait.addEventListener) portrait.addEventListener('change', pickSource);
-
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
-          if (userPaused) return;
-          if (entries[0].isIntersecting) video.play().catch(function () {}); else video.pause();
-        }, { threshold: 0.1 }).observe(video.closest('.hero'));
-      }
+          v.visible = entries[0].isIntersecting;
+          sync(v);
+        }, { rootMargin: '200px 0px', threshold: 0 }).observe(el.parentElement);
+      } else { v.visible = true; sync(v); }
+    });
 
-      if (pauseBtn) pauseBtn.addEventListener('click', function () {
-        userPaused = !video.paused;
-        if (userPaused) video.pause(); else video.play().catch(function () {});
-        pauseBtn.setAttribute('aria-pressed', String(userPaused));
-        pauseBtn.setAttribute('aria-label', userPaused ? 'Play background video' : 'Pause background video');
-      });
-    }
+    if (portrait.addEventListener) portrait.addEventListener('change', function () {
+      bgVideos.forEach(function (v) { if (v.el === heroVideo) sync(v); });
+    });
+
+    if (pauseBtn) pauseBtn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      bgVideos.forEach(sync);
+      pauseBtn.setAttribute('aria-pressed', String(userPaused));
+      pauseBtn.setAttribute('aria-label', userPaused ? 'Play background videos' : 'Pause background videos');
+    });
   }
 
   /* 1. LATEST NEWS ======================================================== */

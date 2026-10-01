@@ -20,10 +20,7 @@
 .hero__media img, .hero__video { object-fit: cover; object-position: 60% 35%; }
 /* Video sits above the still and fades in only once it is actually playing */
 .hero__video { opacity: 0; transition: opacity 1.2s var(--ease); }
-/* Slow zoom is done here, not baked into the video: CSS transforms move at
-   sub-pixel precision on the GPU, so the picture glides instead of jittering. */
-.hero__video.is-playing { animation: hero-drift 21s ease-in-out infinite alternate; will-change: transform; }
-@keyframes hero-drift { from { transform: scale(1); } to { transform: scale(1.08); } }
+
 .hero__video.is-playing { opacity: 1; }
 
 /* Pause / play control for the background video (WCAG 2.2.2) */
@@ -170,10 +167,14 @@
 .help-card { isolation: isolate; min-height: 420px; border: 0; background: var(--green-900); color: #fff; }
 @media (min-width: 1100px) { .help-card { min-height: 480px; } }
 .help-card__bg, .help-card__bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.help-card__bg { z-index: -2; }
+.help-card__bg, .help-card__video { z-index: -2; }
+.help-card__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.help-card__video.is-playing { opacity: 1; }
+.help-card:hover .help-card__video { transform: scale(1.06); }
 .help-card__bg img { object-fit: cover; transition: transform .8s var(--ease); }
 .help-card:hover .help-card__bg img { transform: scale(1.06); }
-.help-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4,38,26,.25) 0%, rgba(4,38,26,.55) 35%, rgba(4,38,26,.92) 70%, rgba(4,38,26,.97) 100%); }
+.help-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4,38,26,.10) 0%, rgba(4,38,26,0) 22%, rgba(4,38,26,.5) 45%, rgba(4,38,26,.88) 66%, rgba(4,38,26,.96) 100%); }
+.help-card .card__title, .help-card p { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
 .help-card .card__body { justify-content: flex-end; gap: var(--sp-3); padding: var(--sp-6); }
 .help-card .icon-tile { margin-bottom: auto; backdrop-filter: blur(6px); background: rgba(4,38,26,.45); border-color: rgba(255,255,255,.25); }
 .help-card .card__title { color: #fff; }
