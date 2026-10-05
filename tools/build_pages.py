@@ -130,7 +130,7 @@ def row(name, label, value):
 def member_page(tpl, m):
     place = ", ".join(x for x in [m.get("city"), m.get("province") if m.get("province") != m.get("city") else None] if x)
     url = DOMAIN + "members/%s.html" % quote(m["id"])
-    title = "%s: licensed tour operator%s | PATO member" % (m["name"], " in " + m["city"] if m.get("city") else "")
+    title = "%s | Tour Operator%s | PATO" % (m["name"], " in " + m["city"] if m.get("city") else "")
     desc = ("%s is a licensed tour operator%s and a member of the Pakistan Association of Tour Operators (PATO no. %s). "
             "Contact details and DTS licence number." % (m["name"], " based in " + place if place else "", m.get("patoNo") or "-"))
     rows = []
