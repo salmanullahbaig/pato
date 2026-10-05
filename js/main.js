@@ -2,7 +2,7 @@
    PATO — Shared site script (loaded on every page)
    - Mobile navigation drawer
    - Header state on scroll (overlay header on the homepage)
-   - Newsletter form
+   - Dropdown menus, email forms
    - Small helpers exposed as window.PATO for page scripts
    No dependencies. Loaded with `defer`.
    ========================================================================== */
@@ -116,6 +116,36 @@
     });
   }
 
+  /* ---------- Desktop dropdown menus ----------
+     Hover opens them on mouse devices (CSS); click/Enter toggles for touch
+     and keyboard. Escape or a click outside closes.                       */
+  var triggers = document.querySelectorAll('.nav__trigger');
+  function closeMenus(except) {
+    triggers.forEach(function (t) {
+      if (t === except) return;
+      t.setAttribute('aria-expanded', 'false');
+      t.parentNode.classList.remove('is-open');
+    });
+  }
+  triggers.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var open = t.getAttribute('aria-expanded') !== 'true';
+      closeMenus(t);
+      t.setAttribute('aria-expanded', String(open));
+      t.parentNode.classList.toggle('is-open', open);
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav__item')) closeMenus(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = document.querySelector('.nav__item.is-open .nav__trigger');
+    closeMenus();
+    if (open) open.focus();
+  });
+  document.querySelectorAll('.nav__item').forEach(function (item) {
+    item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) closeMenus(); });
+  });
+
   /* ---------- Overlay header becomes solid after scrolling ---------- */
   var header = document.querySelector('.site-header--overlay');
   if (header) {
@@ -145,23 +175,44 @@
     }).observe(el);
   });
 
-  /* ---------- Newsletter signup ----------
-     PLACEHOLDER: no backend yet. Point the form's `action` at Mailchimp,
-     Brevo, Formspree etc. and remove the preventDefault below.            */
-  document.querySelectorAll('[data-newsletter]').forEach(function (form) {
+  /* ---------- Email forms (contact, complaints, membership) ----------
+     The site has no server, so <form data-mailto="address" data-subject="...">
+     validates the fields, then opens the visitor's email app with a message
+     to the secretariat already written. To use a form service instead
+     (Formspree, Basin, etc.), set the form's action/method and remove
+     data-mailto: the form then submits normally.                          */
+  document.querySelectorAll('form[data-mailto]').forEach(function (form) {
+    form.setAttribute('novalidate', '');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var input = form.querySelector('input[type="email"]');
-      var msg = form.querySelector('.newsletter__msg');
-      if (!input.checkValidity()) {
-        input.setAttribute('aria-invalid', 'true');
-        msg.textContent = 'Please enter a valid email address.';
-        input.focus();
+      var status = form.querySelector('.form-status');
+      var firstBad = null;
+      form.querySelectorAll('input, select, textarea').forEach(function (el) {
+        var ok = el.checkValidity();
+        if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
+        if (!ok && !firstBad) firstBad = el;
+      });
+      if (firstBad) {
+        if (status) { status.style.color = 'var(--danger)'; status.textContent = 'Please complete the highlighted fields.'; }
+        firstBad.focus();
         return;
       }
-      input.removeAttribute('aria-invalid');
-      msg.textContent = 'Thank you, you’re subscribed. (Demo: not yet connected to a mailing service.)';
-      form.reset();
+      var lines = [];
+      form.querySelectorAll('[name]').forEach(function (el) {
+        if (!el.value || el.type === 'submit') return;
+        if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+        var label = form.querySelector('label[for="' + el.id + '"]');
+        lines.push((label ? label.textContent.replace(/\s*\*$/, '').trim() : el.name) + ': ' + el.value);
+      });
+      var subjectField = form.querySelector('[name="subject"]');
+      var subject = (form.getAttribute('data-subject') || 'Website enquiry') + (subjectField && subjectField.value ? ': ' + subjectField.value : '');
+      location.href = 'mailto:' + form.getAttribute('data-mailto') +
+        '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n\n'));
+      if (status) {
+        status.style.color = '';
+        status.innerHTML = 'Your email app should open with the message ready to send. If it doesn’t, email <a href="mailto:' +
+          form.getAttribute('data-mailto') + '">' + form.getAttribute('data-mailto') + '</a> directly.';
+      }
     });
   });
 
