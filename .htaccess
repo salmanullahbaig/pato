@@ -1,0 +1,67 @@
+# PATO website: Apache / cPanel configuration
+# Old WordPress addresses -> new pages (301 = permanent, keeps search ranking).
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Optional, once HTTPS works on the domain: force https://www.pato.org.pk
+# RewriteCond %{HTTPS} off [OR]
+# RewriteCond %{HTTP_HOST} !^www\. [NC]
+# RewriteRule ^(.*)$ https://www.pato.org.pk/$1 [R=301,L]
+
+RewriteRule ^about\-us/?$ /about.html [R=301,L,NE]
+RewriteRule ^aims\-objectives/?$ /about.html#aims [R=301,L,NE]
+RewriteRule ^107\-2/?$ /about.html#constitution [R=301,L,NE]
+RewriteRule ^120\-2/?$ /about.html#constitution [R=301,L,NE]
+RewriteRule ^meetings\-elections/?$ /about.html#constitution [R=301,L,NE]
+RewriteRule ^rules\-regulations/?$ /membership.html#criteria [R=301,L,NE]
+RewriteRule ^initiatives\-achievements/?$ /about.html#what-we-do [R=301,L,NE]
+RewriteRule ^pato\-past\-presidents/?$ /about.html#past-presidents [R=301,L,NE]
+RewriteRule ^ec\-committee/?$ /executive-committee.html [R=301,L,NE]
+RewriteRule ^executive\-committee\-members/?$ /executive-committee.html [R=301,L,NE]
+RewriteRule ^pato\-chairman\-office\-bearers/?$ /executive-committee.html [R=301,L,NE]
+RewriteRule ^pato\-president\-office\-bearers/?$ /executive-committee.html [R=301,L,NE]
+RewriteRule ^pato\-sub\-committee/?$ /executive-committee.html [R=301,L,NE]
+RewriteRule ^elections/?$ /elections.html [R=301,L,NE]
+RewriteRule ^members\-directory/?$ /members.html [R=301,L,NE]
+RewriteRule ^membership/?$ /membership.html [R=301,L,NE]
+RewriteRule ^247\-2/?$ /membership.html#apply [R=301,L,NE]
+RewriteRule ^registration/?$ /membership.html#apply [R=301,L,NE]
+RewriteRule ^login/?$ /membership.html [R=301,L,NE]
+RewriteRule ^services\-benefits/?$ /membership.html [R=301,L,NE]
+RewriteRule ^document\-attestations/?$ /membership.html [R=301,L,NE]
+RewriteRule ^visa\-recommendation/?$ /membership.html#visa [R=301,L,NE]
+RewriteRule ^news\-events/?$ /news.html [R=301,L,NE]
+RewriteRule ^press\-release/?$ /news.html?category=news [R=301,L,NE]
+RewriteRule ^photo\-gallery/?$ /news.html [R=301,L,NE]
+RewriteRule ^278\-2/?$ /events.html [R=301,L,NE]
+RewriteRule ^national\-exhibitions/?$ /events.html [R=301,L,NE]
+RewriteRule ^contact\-us/?$ /contact.html [R=301,L,NE]
+RewriteRule ^links/?$ / [R=301,L,NE]
+RewriteRule ^feed/?$ /news.html [R=301,L,NE]
+RewriteRule ^comments\/feed/?$ /news.html [R=301,L,NE]
+
+# Annual Magazine PDF from the old media library
+RewriteRule ^wp-content/uploads/2026/09/Annual-Magzine-2025\.pdf$ /downloads/pato-annual-magazine-2025.pdf [R=301,L]
+# Anything else from the old WordPress install
+RewriteRule ^(wp-admin|wp-login\.php|wp-json|xmlrpc\.php) / [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+# CSS/JS links carry ?v=<hash>, so they can be cached for a long time
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType image/webp "access plus 6 months"
+ExpiresByType image/jpeg "access plus 6 months"
+ExpiresByType image/png "access plus 6 months"
+ExpiresByType video/mp4 "access plus 6 months"
+ExpiresByType application/json "access plus 0 seconds"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml
+</IfModule>
