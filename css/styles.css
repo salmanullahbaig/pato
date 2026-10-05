@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    1. Design tokens        6. Header & navigation
    2. Reset & base         7. Footer
-   3. Layout helpers       8. Placeholders (remove before launch)
+   3. Layout helpers       8. (removed: launch placeholders)
    4. Typography           9. Motion (reduced-motion support)
    5. Components          10. Utilities
       buttons, badges, chips, cards, forms, icon tiles, section headers
@@ -467,12 +467,6 @@ body.nav-open { overflow: hidden; }
 
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); margin-top: clamp(48px, 5vw, 72px); padding-block: var(--sp-6); border-top: 1px solid rgba(255,255,255,.1); font-size: var(--fs-small); color: #8FA79A; }
 .footer-bottom nav { display: flex; gap: var(--sp-5); }
-
-/* 8. PLACEHOLDERS ========================================================
-   Anything marked .ph is sample/placeholder content that PATO must confirm.
-   Before launch: replace the content, then delete this block.              */
-.ph { outline: 1.5px dashed rgba(201, 154, 34, .9); outline-offset: 2px; border-radius: 3px; }
-.ph-note { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--gold-100); color: #6B4E00; font-size: 12px; font-weight: 600; }
 
 /* 9. MOTION ============================================================== */
 /* Content does not animate in on scroll: it is always in place.

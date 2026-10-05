@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /_layout/
+Disallow: /tools/
+Disallow: /styleguide.html
+
 Sitemap: https://www.pato.org.pk/sitemap.xml
