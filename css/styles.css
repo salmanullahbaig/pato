@@ -290,29 +290,47 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 .nav__link:hover::after, .nav__link[aria-current="page"]::after { transform: scaleX(1); }
 .nav__link[data-current]::after { transform: scaleX(1); }
 
-/* Dropdown menus: open on hover/focus (desktop) and on click via js/main.js */
-.nav__item { position: relative; }
+/* Mega menus: a full-width panel of photo tiles under the header, with a row
+   of extra links below. Open on hover (mouse) or click/Enter (touch, keyboard)
+   via js/main.js. The panel is positioned against .site-header.          */
+.nav__item { position: static; }
 .nav__trigger { gap: 4px; border: 0; background: none; cursor: pointer; }
 .nav__chev { width: 14px; height: 14px; opacity: .7; transition: transform .2s var(--ease); }
-.nav__trigger[aria-expanded="true"] .nav__chev { transform: rotate(180deg); }
-.dropdown {
-  position: absolute; top: calc(100% + 6px); left: 0; z-index: 10; min-width: 300px;
-  padding: 8px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lg);
-  opacity: 0; visibility: hidden; transform: translateY(-6px);
-  transition: opacity .18s var(--ease), transform .18s var(--ease), visibility 0s linear .18s;
+.nav__trigger[aria-expanded="true"] .nav__chev, .nav__item.is-open .nav__chev { transform: rotate(180deg); }
+
+.mega {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 10;
+  background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 24px 48px -16px rgba(4, 38, 26, .35);
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear .2s;
 }
-.dropdown::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* hover bridge */
-.dropdown--right { left: auto; right: 0; }
-.nav__item.is-open .dropdown { opacity: 1; visibility: visible; transform: none; transition: opacity .18s var(--ease), transform .18s var(--ease); }
+/* invisible bridge so the menu stays open while the pointer travels down to it */
+.mega::before { content: ""; position: absolute; left: 0; right: 0; top: -24px; height: 24px; }
+.nav__item.is-open .mega { opacity: 1; visibility: visible; transform: none; transition: opacity .2s var(--ease), transform .2s var(--ease); }
 @media (hover: hover) {
-  .nav__item:hover .dropdown { opacity: 1; visibility: visible; transform: none; transition: opacity .18s var(--ease), transform .18s var(--ease); }
+  .nav__item:hover .mega { opacity: 1; visibility: visible; transform: none; transition: opacity .2s var(--ease) .06s, transform .2s var(--ease) .06s; }
 }
-.dropdown__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.dropdown__list a { display: grid; gap: 1px; padding: 10px 14px; border-radius: var(--r-sm); color: var(--ink-900); text-decoration: none; }
-.dropdown__list a:hover, .dropdown__list a:focus-visible { background: var(--green-50); }
-.dropdown__list a[aria-current="page"] { background: var(--green-50); box-shadow: inset 3px 0 0 var(--green-700); }
-.dropdown__list strong { font-family: var(--font-head); font-weight: 600; font-size: .9375rem; }
-.dropdown__list span { font-size: var(--fs-xs); color: var(--ink-500); }
+
+.mega__tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 3px; background: var(--surface); }
+.mega__tile { position: relative; display: block; height: clamp(180px, 17vw, 250px); overflow: hidden; color: #fff; text-decoration: none; background: var(--green-900); }
+.mega__tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.mega__tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,38,26,0) 35%, rgba(4,38,26,.85) 100%); transition: background-color .3s; }
+.mega__tile:hover img, .mega__tile:focus-visible img { transform: scale(1.06); }
+.mega__tile:hover::after { background-color: rgba(4,38,26,.15); }
+.mega__tile:focus-visible { outline: 3px solid var(--gold-500); outline-offset: -3px; }
+.mega__text { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; display: grid; gap: 2px; }
+.mega__kicker { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-200); }
+.mega__title { font-family: var(--font-head); font-size: .95rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.25; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
+.mega__tile[aria-current="page"] { box-shadow: inset 0 -4px 0 var(--gold-500); }
+
+.mega__bar { border-top: 1px solid var(--line); }
+.mega__links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 32px; padding-block: 16px; margin-block: 0; }
+.mega__links a { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-700); text-decoration: none; }
+.mega__links a:hover { color: var(--green-700); }
+
+/* Transparent homepage header turns solid while a menu is open */
+.site-header--overlay:has(.nav__item:hover .mega), .site-header--overlay.menu-open { background: #fff; border-color: var(--line); }
+.site-header--overlay:has(.nav__item:hover .mega) .nav__link, .site-header--overlay.menu-open .nav__link { color: var(--ink-900); }
 
 .header-actions { display: flex; align-items: center; gap: var(--sp-3); }
 .header-actions .btn { display: none; }

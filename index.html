@@ -34,8 +34,8 @@
   <link rel="preload" as="image" href="images/hero-poster-mobile.webp" type="image/webp" media="(max-width: 767px) and (orientation: portrait)">
   <link rel="preload" as="image" href="images/hero-poster.webp" type="image/webp" media="(min-width: 768px), (orientation: landscape)">
 
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/styles.css?v=76eefb2c">
+  <link rel="stylesheet" href="css/home.css?v=5e8afcc3">
 
   <!-- Structured data: helps Google show PATO's details -->
   <script type="application/ld+json">
@@ -54,9 +54,9 @@
   }
   </script>
 
-  <script src="js/main.js" defer></script>
-  <script src="js/home.js" defer></script>
-  <script src="js/verify.js" defer></script>
+  <script src="js/main.js?v=3b2b939c" defer></script>
+  <script src="js/home.js?v=5ad4c3c3" defer></script>
+  <script src="js/verify.js?v=67547d3a" defer></script>
 </head>
 <body data-header="overlay">
 <!-- LAYOUT:HEADER -->
@@ -72,58 +72,108 @@
         <ul class="nav__list">
           <li class="nav__item">
             <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="dd-about" data-section="about">About <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="dropdown" id="dd-about">
-              <ul class="dropdown__list">
-                <li><a href="about.html"><strong>About PATO</strong><span>Who we are and what we do</span></a></li>
-                <li><a href="executive-committee.html"><strong>Executive Committee</strong><span>Office bearers 2026–2028</span></a></li>
-                <li><a href="elections.html"><strong>Elections</strong><span>Schedule and results 2026–2028</span></a></li>
-                <li><a href="about.html#aims"><strong>Aims &amp; objectives</strong><span>Why PATO exists</span></a></li>
-                <li><a href="about.html#constitution"><strong>Constitution &amp; rules</strong><span>Structure, meetings and elections</span></a></li>
-              </ul>
+            <div class="mega" id="dd-about">
+              <div class="mega__inner">
+                <ul class="mega__tiles" style="--cols:4">
+                  <li><a class="mega__tile" href="about.html"><img src="images/menu/about.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Who we are</span><span class="mega__title">About PATO</span></span></a></li>
+                  <li><a class="mega__tile" href="executive-committee.html"><img src="images/menu/committee.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Office bearers 2026–2028</span><span class="mega__title">Executive Committee</span></span></a></li>
+                  <li><a class="mega__tile" href="elections.html"><img src="images/menu/elections.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Schedule &amp; results</span><span class="mega__title">Elections</span></span></a></li>
+                  <li><a class="mega__tile" href="about.html#aims"><img src="images/menu/aims.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Why PATO exists</span><span class="mega__title">Aims &amp; objectives</span></span></a></li>
+                </ul>
+              </div>
+              <div class="mega__bar">
+                <ul class="container mega__links">
+                  <li><a href="about.html#what-we-do">What we do</a></li>
+                  <li><a href="about.html#constitution">Constitution &amp; rules</a></li>
+                  <li><a href="about.html#past-presidents">Past presidents</a></li>
+                  <li><a href="contact.html">Contact the secretariat</a></li>
+                </ul>
+              </div>
             </div>
           </li>
           <li class="nav__item">
             <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="dd-members" data-section="members">Members <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="dropdown" id="dd-members">
-              <ul class="dropdown__list">
-                <li><a href="members.html"><strong>Member directory</strong><span>Search 236 licensed operators</span></a></li>
-                <li><a href="verify.html"><strong>Verify a member</strong><span>Check a PATO or licence number</span></a></li>
-                <li><a href="complaints.html"><strong>Complaints</strong><span>When a service falls short</span></a></li>
-              </ul>
+            <div class="mega" id="dd-members">
+              <div class="mega__inner">
+                <ul class="mega__tiles" style="--cols:3">
+                  <li><a class="mega__tile" href="members.html"><img src="images/menu/directory.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">236 licensed operators</span><span class="mega__title">Member directory</span></span></a></li>
+                  <li><a class="mega__tile" href="verify.html"><img src="images/menu/verify.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Check before you book</span><span class="mega__title">Verify a member</span></span></a></li>
+                  <li><a class="mega__tile" href="complaints.html"><img src="images/menu/complaints.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">When service falls short</span><span class="mega__title">Complaints</span></span></a></li>
+                </ul>
+              </div>
+              <div class="mega__bar">
+                <ul class="container mega__links">
+                  <li><a href="members.html?region=Gilgit-Baltistan">Gilgit-Baltistan operators</a></li>
+                  <li><a href="members.html?city=Islamabad">Islamabad operators</a></li>
+                  <li><a href="members.html?region=Punjab">Punjab operators</a></li>
+                  <li><a href="membership.html#apply">Join PATO</a></li>
+                </ul>
+              </div>
             </div>
           </li>
           <li class="nav__item">
             <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="dd-membership" data-section="membership">Membership <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="dropdown" id="dd-membership">
-              <ul class="dropdown__list">
-                <li><a href="membership.html"><strong>Why join PATO</strong><span>Services and benefits</span></a></li>
-                <li><a href="membership.html#criteria"><strong>Who can join</strong><span>Eligibility and categories</span></a></li>
-                <li><a href="membership.html#visa"><strong>Visa recommendation letters</strong><span>Documents members need</span></a></li>
-                <li><a href="membership.html#apply"><strong>Apply for membership</strong><span>How to apply</span></a></li>
-              </ul>
+            <div class="mega" id="dd-membership">
+              <div class="mega__inner">
+                <ul class="mega__tiles" style="--cols:4">
+                  <li><a class="mega__tile" href="membership.html"><img src="images/menu/join.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Services &amp; benefits</span><span class="mega__title">Why join PATO</span></span></a></li>
+                  <li><a class="mega__tile" href="membership.html#criteria"><img src="images/menu/criteria.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Eligibility &amp; categories</span><span class="mega__title">Who can join</span></span></a></li>
+                  <li><a class="mega__tile" href="membership.html#visa"><img src="images/menu/visa.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Recommendation letters</span><span class="mega__title">Visa letters</span></span></a></li>
+                  <li><a class="mega__tile" href="membership.html#apply"><img src="images/menu/apply.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">How to apply</span><span class="mega__title">Apply now</span></span></a></li>
+                </ul>
+              </div>
+              <div class="mega__bar">
+                <ul class="container mega__links">
+                  <li><a href="about.html#constitution">Membership rules</a></li>
+                  <li><a href="circulars.html">Downloads</a></li>
+                  <li><a href="contact.html">Ask the secretariat</a></li>
+                </ul>
+              </div>
             </div>
           </li>
           <li class="nav__item">
             <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="dd-travel" data-section="travel">Destinations <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="dropdown" id="dd-travel">
-              <ul class="dropdown__list">
-                <li><a href="destinations.html"><strong>Where to go</strong><span>Six regions of Pakistan</span></a></li>
-                <li><a href="traveller-guide.html"><strong>Traveller guide</strong><span>Visas, seasons and booking safely</span></a></li>
-                <li><a href="events.html"><strong>Tourism calendar</strong><span>Festivals and fairs through the year</span></a></li>
-              </ul>
+            <div class="mega" id="dd-travel">
+              <div class="mega__inner">
+                <ul class="mega__tiles" style="--cols:6">
+                  <li><a class="mega__tile" href="destinations.html#gilgit-baltistan"><img src="images/menu/gilgit-baltistan.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Karakoram &amp; K2</span><span class="mega__title">Gilgit-Baltistan</span></span></a></li>
+                  <li><a class="mega__tile" href="destinations.html#punjab"><img src="images/menu/punjab.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Mughal heritage</span><span class="mega__title">Punjab</span></span></a></li>
+                  <li><a class="mega__tile" href="destinations.html#khyber-pakhtunkhwa"><img src="images/menu/khyber-pakhtunkhwa.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Valleys &amp; Gandhara</span><span class="mega__title">Khyber Pakhtunkhwa</span></span></a></li>
+                  <li><a class="mega__tile" href="destinations.html#sindh"><img src="images/menu/sindh.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Indus civilisation</span><span class="mega__title">Sindh</span></span></a></li>
+                  <li><a class="mega__tile" href="destinations.html#balochistan"><img src="images/menu/balochistan.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Coast &amp; desert</span><span class="mega__title">Balochistan</span></span></a></li>
+                  <li><a class="mega__tile" href="destinations.html#azad-kashmir"><img src="images/menu/azad-kashmir.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Rivers &amp; forests</span><span class="mega__title">Azad Kashmir</span></span></a></li>
+                </ul>
+              </div>
+              <div class="mega__bar">
+                <ul class="container mega__links">
+                  <li><a href="destinations.html">All destinations</a></li>
+                  <li><a href="traveller-guide.html">Traveller guide</a></li>
+                  <li><a href="events.html">Tourism calendar</a></li>
+                  <li><a href="members.html">Find an operator</a></li>
+                </ul>
+              </div>
             </div>
           </li>
           <li class="nav__item">
             <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="dd-news" data-section="news">News &amp; Events <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="dropdown dropdown--right" id="dd-news">
-              <ul class="dropdown__list">
-                <li><a href="news.html"><strong>All news &amp; events</strong><span>Latest from the association</span></a></li>
-                <li><a href="news.html?category=news"><strong>News &amp; press releases</strong><span>Statements and announcements</span></a></li>
-                <li><a href="news.html?category=notice"><strong>Notices</strong><span>Official notices to members</span></a></li>
-                <li><a href="events.html"><strong>Tourism calendar</strong><span>Travel &amp; tourism fairs</span></a></li>
-                <li><a href="elections.html"><strong>Elections 2026–2028</strong><span>Schedule and final results</span></a></li>
-                <li><a href="circulars.html"><strong>Downloads</strong><span>Annual magazine and documents</span></a></li>
-              </ul>
+            <div class="mega" id="dd-news">
+              <div class="mega__inner">
+                <ul class="mega__tiles" style="--cols:6">
+                  <li><a class="mega__tile" href="news.html"><img src="images/menu/news.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Latest from PATO</span><span class="mega__title">All news &amp; events</span></span></a></li>
+                  <li><a class="mega__tile" href="news.html?category=news"><img src="images/menu/press.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Statements</span><span class="mega__title">News &amp; press releases</span></span></a></li>
+                  <li><a class="mega__tile" href="news.html?category=notice"><img src="images/menu/notices.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Official notices</span><span class="mega__title">Notices</span></span></a></li>
+                  <li><a class="mega__tile" href="events.html"><img src="images/menu/calendar.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Festivals &amp; fairs</span><span class="mega__title">Tourism calendar</span></span></a></li>
+                  <li><a class="mega__tile" href="elections.html"><img src="images/menu/elections.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Schedule &amp; results</span><span class="mega__title">Elections 2026–2028</span></span></a></li>
+                  <li><a class="mega__tile" href="circulars.html"><img src="images/menu/magazine.webp" alt="" width="480" height="340" loading="lazy" decoding="async"><span class="mega__text"><span class="mega__kicker">Annual Magazine 2025</span><span class="mega__title">Downloads</span></span></a></li>
+                </ul>
+              </div>
+              <div class="mega__bar">
+                <ul class="container mega__links">
+                  <li><a href="news.html?category=event">Events</a></li>
+                  <li><a href="downloads/pato-annual-magazine-2025.pdf">Annual Magazine 2025 (PDF)</a></li>
+                  <li><a href="https://www.facebook.com/pakistanassociationoftouroperators/" target="_blank" rel="noopener">PATO on Facebook</a></li>
+                </ul>
+              </div>
             </div>
           </li>
           <li class="nav__item"><a class="nav__link" href="contact.html" data-section="contact">Contact</a></li>

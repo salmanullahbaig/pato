@@ -17,8 +17,11 @@ and can set two attributes on <body>:
     data-section="news"    highlights that top-level menu item
     data-header="overlay"  transparent header over a dark hero (homepage)
 
-Links pointing at the current file get aria-current="page".
+Links pointing at the current file get aria-current="page", and local CSS/JS
+links get a ?v=<hash> so browsers always load the latest version. Run it
+after editing any CSS or JS file too.
 """
+import hashlib
 import pathlib
 import re
 import sys
@@ -51,6 +54,19 @@ def mark_current(html, page):
     )
 
 
+def version_assets(text):
+    """Add ?v=<content hash> to local CSS/JS links so browsers never keep a
+    stale copy after an update (the hash changes only when the file does)."""
+    def repl(m):
+        attr, path = m.group(1), m.group(2)
+        f = ROOT / path
+        if not f.exists():
+            return m.group(0)
+        digest = hashlib.md5(f.read_bytes()).hexdigest()[:8]
+        return '%s="%s?v=%s"' % (attr, path, digest)
+    return re.sub(r'\b(href|src)="((?:css|js)/[\w./-]+\.(?:css|js))(?:\?v=\w+)?"', repl, text)
+
+
 def sync(path):
     text = path.read_text(encoding="utf-8")
     body = re.search(r"<body([^>]*)>", text)
@@ -60,6 +76,7 @@ def sync(path):
     footer = mark_current(FOOTER, path.name)
     new = re.sub(BLOCK.format("HEADER"), lambda m: m.group(1) + header + m.group(3), text, flags=re.S)
     new = re.sub(BLOCK.format("FOOTER"), lambda m: m.group(1) + footer + m.group(3), new, flags=re.S)
+    new = version_assets(new)
     if new != text:
         path.write_text(new, encoding="utf-8", newline="\n")
         print("updated", path.name)

@@ -116,16 +116,22 @@
     });
   }
 
-  /* ---------- Desktop dropdown menus ----------
+  /* ---------- Desktop mega menus ----------
      Hover opens them on mouse devices (CSS); click/Enter toggles for touch
-     and keyboard. Escape or a click outside closes.                       */
+     and keyboard. Escape or a click outside closes. While one is open the
+     header gets .menu-open so the transparent homepage header turns solid. */
   var triggers = document.querySelectorAll('.nav__trigger');
+  var siteHeader = document.querySelector('.site-header');
+  function syncHeader() {
+    if (siteHeader) siteHeader.classList.toggle('menu-open', !!document.querySelector('.nav__item.is-open'));
+  }
   function closeMenus(except) {
     triggers.forEach(function (t) {
       if (t === except) return;
       t.setAttribute('aria-expanded', 'false');
       t.parentNode.classList.remove('is-open');
     });
+    syncHeader();
   }
   triggers.forEach(function (t) {
     t.addEventListener('click', function () {
@@ -133,6 +139,7 @@
       closeMenus(t);
       t.setAttribute('aria-expanded', String(open));
       t.parentNode.classList.toggle('is-open', open);
+      syncHeader();
     });
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.nav__item')) closeMenus(); });
