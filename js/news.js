@@ -20,7 +20,7 @@
 
   function sorted(posts) { return posts.slice().sort(function (a, b) { return b.date.localeCompare(a.date); }); }
   function cat(p) { return CATS[p.category] || CATS.news; }
-  function postUrl(p) { return 'news-post.html?id=' + encodeURIComponent(p.id); }
+  function postUrl(p) { return 'news/' + encodeURIComponent(p.id) + '.html'; }
   function blocks(p) { return Array.isArray(p.body) ? p.body : String(p.body || '').split(/\n\s*\n/); }
   function readMins(p) {
     var words = (p.title + ' ' + blocks(p).join(' ')).split(/\s+/).length;

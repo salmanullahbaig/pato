@@ -50,7 +50,7 @@
       (m.licenceNo ? '<dt>DTS licence no.</dt><dd>' + P.esc(m.licenceNo) + '</dd>' : '') +
       (m.city ? '<dt>Based in</dt><dd>' + P.esc(m.city) + (m.province && m.province !== m.city ? ', ' + P.esc(m.province) : '') + '</dd>' : '') +
     '</dl>' +
-    '<div class="actions"><a href="member.html?id=' + encodeURIComponent(m.id) + '">View contact details</a></div>';
+    '<div class="actions"><a href="members/' + encodeURIComponent(m.id) + '.html">View contact details</a></div>';
   }
 
   function show(kind, icon, html) {

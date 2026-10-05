@@ -60,7 +60,7 @@
 
   /** News card markup, used on the homepage and news.html. */
   PATO.renderNewsCard = function (post) {
-    var url = new URL('news-post.html?id=' + encodeURIComponent(post.id), location.href).href;
+    var url = new URL('news/' + encodeURIComponent(post.id) + '.html', location.href).href;
     var share = PATO.shareLinks(url, post.title);
     var cat = CATEGORY[post.category] || CATEGORY.news;
     var day = PATO.formatDate(post.date, { day: 'numeric' });
@@ -75,7 +75,7 @@
         '</div>' : '') +
         '<div class="card__body">' +
           '<div class="news-card__meta"><time datetime="' + PATO.esc(post.date) + '">' + PATO.formatDate(post.date) + '</time></div>' +
-          '<h3 class="card__title"><a href="news-post.html?id=' + encodeURIComponent(post.id) + '">' + PATO.esc(post.title) + '</a></h3>' +
+          '<h3 class="card__title"><a href="news/' + encodeURIComponent(post.id) + '.html">' + PATO.esc(post.title) + '</a></h3>' +
           '<p class="news-card__excerpt">' + PATO.esc(post.excerpt) + '</p>' +
         '</div>' +
         '<div class="card__footer">' +

@@ -90,7 +90,7 @@
     var place = [m.city, m.province !== m.city ? m.province : ''].filter(Boolean).join(', ');
     return '<li class="card card--hover member-card"><div class="card__body">' +
       '<div class="member-card__top"><span class="member-card__mono" aria-hidden="true">' + P.esc(initials(m.name)) + '</span>' +
-      '<div><h2 class="card__title"><a href="member.html?id=' + encodeURIComponent(m.id) + '">' + P.esc(m.name) + '</a></h2>' +
+      '<div><h2 class="card__title"><a href="members/' + encodeURIComponent(m.id) + '.html">' + P.esc(m.name) + '</a></h2>' +
       (place ? '<p class="member-card__place">' + PIN + P.esc(place) + '</p>' : '') + '</div></div>' +
       '<div class="member-card__ids">' +
         (m.patoNo ? '<span class="badge">PATO no. ' + P.esc(m.patoNo) + '</span>' : '') +

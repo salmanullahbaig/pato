@@ -30,11 +30,11 @@ def main():
 
     news = json.loads((ROOT / "data" / "news.json").read_text(encoding="utf-8"))
     for post in news["posts"]:
-        rows.append(url(DOMAIN + "news-post.html?id=" + quote(post["id"]), "0.6", post["date"]))
+        rows.append(url(DOMAIN + "news/" + quote(post["id"]) + ".html", "0.7", post["date"]))
 
     members = json.loads((ROOT / "data" / "members.json").read_text(encoding="utf-8"))
     for m in members["members"]:
-        rows.append(url(DOMAIN + "member.html?id=" + quote(m["id"]), "0.5", members["updated"]))
+        rows.append(url(DOMAIN + "members/" + quote(m["id"]) + ".html", "0.6", members["updated"]))
 
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
