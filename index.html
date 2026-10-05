@@ -56,6 +56,7 @@
 
   <script src="js/main.js" defer></script>
   <script src="js/home.js" defer></script>
+  <script src="js/verify.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -155,34 +156,35 @@
           <!-- Search works without JavaScript: submits to the directory as ?city=&type=&q= -->
           <form class="hero-search" action="members.html" method="get" role="search" aria-label="Search verified tour operators">
             <div class="hero-search__field">
+              <label for="hs-region">Region</label>
+              <select class="select" id="hs-region" name="region">
+                <option value="">All regions</option>
+                <option>Gilgit-Baltistan</option>
+                <option>Islamabad Capital Territory</option>
+                <option>Punjab</option>
+                <option>Sindh</option>
+                <option>Khyber Pakhtunkhwa</option>
+                <option>Balochistan</option>
+              </select>
+            </div>
+            <div class="hero-search__field">
               <label for="hs-city">City</label>
               <select class="select" id="hs-city" name="city">
                 <option value="">All cities</option>
                 <option>Islamabad</option>
+                <option>Skardu</option>
                 <option>Lahore</option>
+                <option>Hunza</option>
                 <option>Karachi</option>
                 <option>Gilgit</option>
-                <option>Skardu</option>
+                <option>Rawalpindi</option>
                 <option>Peshawar</option>
-                <option>Mingora</option>
-                <option>Quetta</option>
-              </select>
-            </div>
-            <div class="hero-search__field">
-              <label for="hs-type">Tour type</label>
-              <select class="select" id="hs-type" name="type">
-                <option value="">All tour types</option>
-                <option>Trekking</option>
-                <option>Mountaineering</option>
-                <option>Culture &amp; heritage</option>
-                <option>Religious tourism</option>
-                <option>Adventure</option>
-                <option>Family holidays</option>
+                <option>Chitral</option>
               </select>
             </div>
             <div class="hero-search__field">
               <label for="hs-q">Operator name</label>
-              <input class="input" id="hs-q" name="q" type="search" placeholder="e.g. Karakoram Trails" autocomplete="off">
+              <input class="input" id="hs-q" name="q" type="search" placeholder="e.g. Adventure" autocomplete="off">
             </div>
             <button class="btn btn--primary" type="submit">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -191,10 +193,10 @@
           </form>
           <p class="hero-search__popular">
             <span>Popular:</span>
-            <a href="members.html?city=Skardu&amp;type=Mountaineering">K2 &amp; Baltoro</a>
-            <a href="members.html?city=Gilgit">Hunza Valley</a>
-            <a href="members.html?city=Lahore&amp;type=Culture+%26+heritage">Lahore heritage</a>
-            <a href="members.html?type=Religious+tourism">Religious tourism</a>
+            <a href="members.html?city=Skardu">Skardu &amp; K2</a>
+            <a href="members.html?city=Hunza">Hunza Valley</a>
+            <a href="members.html?city=Lahore">Lahore</a>
+            <a href="members.html?city=Karachi">Karachi</a>
           </p>
         </div>
       </div>
@@ -494,7 +496,7 @@
         <div>
           <p class="eyebrow">Verify before you book</p>
           <h2 id="verify-title" class="h2" style="margin-top:12px">Is your operator really a PATO member?</h2>
-          <p class="lead" style="margin-top:16px">Anyone can put a logo on a website. Enter the company’s PATO number or tour operator licence number and see its membership status straight away.</p>
+          <p class="lead" style="margin-top:16px">Anyone can put a logo on a website. Enter the company’s PATO registration number, DTS licence number or name to check it against the PATO member register.</p>
           <ul class="verify__points">
             <li>
               <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
@@ -517,23 +519,22 @@
             <span class="icon-tile icon-tile--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8 11l2 2 4-4"/></svg></span>
             <div>
               <h3 class="h3">Verify a member</h3>
-              <p class="small muted">Checked against the current PATO register</p>
+              <p class="small muted">236 member companies in the register</p>
             </div>
           </div>
 
           <form class="verify-form" id="verify-form" action="verify.html" method="get" novalidate>
             <div class="field">
-              <label class="label" for="verify-input">Licence number or PATO number</label>
+              <label class="label" for="verify-input">PATO no., licence no. or company name</label>
               <div class="verify-form__row">
-                <input class="input" id="verify-input" name="no" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="e.g. PATO-0142 or DTS/ISB/2011/0458" aria-describedby="verify-error verify-hint">
+                <input class="input" id="verify-input" name="no" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="e.g. 93, ID-1623 or Across Pakistan Tours" aria-describedby="verify-error verify-hint">
                 <button class="btn btn--primary" type="submit">Verify</button>
               </div>
-              <p class="error-text" id="verify-error" hidden>Please enter a licence or PATO number.</p>
+              <p class="error-text" id="verify-error" hidden>Please enter a PATO number, licence number or company name.</p>
               <p class="verify-try" id="verify-hint">Try a sample:
-                <button type="button" data-verify-example="PATO-0142">PATO-0142</button>
-                <button type="button" data-verify-example="PATO-0209">PATO-0209</button>
-                <button type="button" data-verify-example="PATO-9999">PATO-9999</button>
-                <span class="ph-note" style="margin-left:4px">Demo data</span>
+                <button type="button" data-verify-example="93">PATO no. 93</button>
+                <button type="button" data-verify-example="ID-2231">ID-2231</button>
+                <button type="button" data-verify-example="Hunza">Hunza</button>
               </p>
             </div>
           </form>
