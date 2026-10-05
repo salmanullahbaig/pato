@@ -4,7 +4,8 @@ The site has no build step: each page is a complete HTML file you can edit
 directly. The header (with its dropdown menus) and footer live once in
 _layout/header.html and _layout/footer.html. After changing either, run:
 
-    python tools/sync_layout.py
+    python tools/sync_layout.py              (all pages)
+    python tools/sync_layout.py about.html   (just these)
 
 Each page marks where they go:
 
@@ -66,7 +67,8 @@ def sync(path):
 
 
 if __name__ == "__main__":
-    pages = sorted(ROOT.glob("*.html"))
+    # optional file names: python tools/sync_layout.py about.html news.html
+    pages = [ROOT / a for a in sys.argv[1:]] or sorted(ROOT.glob("*.html"))
     skipped = [p.name for p in pages if not sync(p)]
     if skipped:
         print("no layout markers (left alone):", ", ".join(skipped), file=sys.stderr)
