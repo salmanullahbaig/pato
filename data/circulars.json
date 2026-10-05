@@ -1,45 +1,36 @@
 {
-  "_comment": "SAMPLE CIRCULARS — replace with real files placed in /downloads/. topic: membership | licensing | events | safety | general.",
-  "circulars": [
+  "_comment": "Downloads page (circulars.html). featured: shown as the large card at the top. type: pdf (a file in /downloads) or page (a link to a page on this site). To add a PDF: put it in /downloads, copy an entry, set date (YYYY-MM-DD) and size.",
+  "featured": {
+    "title": "PATO Annual Magazine 2025",
+    "description": "PATO’s annual magazine on the association, its Executive Committee and Pakistan’s tour operating industry.",
+    "file": "downloads/pato-annual-magazine-2025.pdf",
+    "size": "11.8 MB",
+    "pages": 47,
+    "cover": "images/annual-magazine-2025-cover",
+    "coverAlt": "Cover of the PATO Annual Magazine 2025"
+  },
+  "items": [
     {
-      "id": "C-2026-14",
-      "title": "AGM 2026 — notice and agenda",
-      "topic": "membership",
-      "date": "2026-09-24",
-      "file": "downloads/[placeholder]-agm-2026.pdf",
-      "size": "220 KB"
+      "title": "Election 2026–2028: schedule and final results",
+      "description": "The election programme under the Trade Organizations Rules 2013, the Election Commission, and the elected Executive Committee and office bearers.",
+      "type": "page",
+      "url": "elections.html",
+      "topic": "Elections",
+      "date": "2026-09-23"
     },
     {
-      "id": "C-2026-11",
-      "title": "Updated documents required for licence renewal",
-      "topic": "licensing",
-      "date": "2026-07-15",
-      "file": "downloads/[placeholder]-licence-renewal.pdf",
-      "size": "340 KB"
+      "title": "Visa recommendation letter requirements",
+      "description": "Documents members need for a departure letter (travelling abroad) or an arrival letter (inviting a foreign guest).",
+      "type": "page",
+      "url": "membership.html#visa",
+      "topic": "Member services"
     },
     {
-      "id": "C-2026-07",
-      "title": "Summer season safety guidelines — northern areas",
-      "topic": "safety",
-      "date": "2026-05-02",
-      "file": "downloads/[placeholder]-safety-2026.pdf",
-      "size": "1.1 MB"
-    },
-    {
-      "id": "C-2025-19",
-      "title": "Membership fee schedule 2025–26",
-      "topic": "membership",
-      "date": "2025-11-10",
-      "file": "downloads/[placeholder]-fees-2025.pdf",
-      "size": "150 KB"
-    },
-    {
-      "id": "C-2025-12",
-      "title": "Trade fair participation — expression of interest",
-      "topic": "events",
-      "date": "2025-08-01",
-      "file": "downloads/[placeholder]-trade-fair.pdf",
-      "size": "180 KB"
+      "title": "Membership rules and categories",
+      "description": "Who can join PATO, membership categories, the application procedure, members’ rights, and suspension and resignation.",
+      "type": "page",
+      "url": "membership.html#criteria",
+      "topic": "Membership"
     }
   ]
 }
