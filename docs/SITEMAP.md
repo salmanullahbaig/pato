@@ -15,7 +15,7 @@ Static site: plain HTML, CSS and vanilla JS. Content that changes often
 ├── Members ▾ ─────────────────────
 │   ├── /members.html                Directory (search, region/city filters)
 │   │     ?q=&region=&city=&sort=    ← homepage search lands here pre-filtered
-│   ├── /member.html?id=<slug>       Member profile (reads members.json)
+│   ├── /members/<slug>.html         Member profile (one static page per member)
 │   ├── /verify.html                 Verify by PATO no., licence no. or name
 │   │     ?no=93                     ← shareable result link
 │   └── /complaints.html             Complaint process + form
@@ -31,7 +31,7 @@ Static site: plain HTML, CSS and vanilla JS. Content that changes often
 │
 ├── News & Events ▾ ───────────────
 │   ├── /news.html                   All posts; ?category=news|notice|event
-│   ├── /news-post.html?id=<slug>    Single post (reads news.json)
+│   ├── /news/<slug>.html            Article (one static page per post)
 │   ├── /events.html                 Tourism calendar
 │   ├── /elections.html              Elections 2026–2028
 │   └── /circulars.html              Downloads (Annual Magazine 2025, documents)
@@ -40,7 +40,7 @@ Static site: plain HTML, CSS and vanilla JS. Content that changes often
 │
 └── Utility ───────────────────────
     ├── /privacy.html  /terms.html  /404.html
-    ├── /sitemap.xml  (tools/build_sitemap.py)   /robots.txt
+    ├── /sitemap.xml  /robots.txt  /.htaccess  /_redirects   (python tools/build.py)
     └── /styleguide.html             Design system reference (noindex)
 ```
 

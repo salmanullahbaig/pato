@@ -11,17 +11,28 @@ JSON data is loaded with `fetch()`, which browsers block on `file://`. Serve the
 
 ## Go live
 Upload the whole folder to any static host (cPanel/FTP, Netlify, Cloudflare Pages,
-GitHub Pages). Point `www.pato.org.pk` at it. `404.html` is picked up automatically by
-Netlify, Cloudflare Pages and GitHub Pages; on Apache/cPanel add
-`ErrorDocument 404 /404.html` to `.htaccess`.
+GitHub Pages). Point `www.pato.org.pk` at it. The 404 page works automatically on
+Netlify, Cloudflare Pages and GitHub Pages, and through `.htaccess` on Apache/cPanel.
+
+Old WordPress addresses (e.g. `/about-us/`, `/members-directory/`) redirect to the new
+pages: `.htaccess` handles Apache/cPanel and `_redirects` handles Netlify/Cloudflare
+Pages. Keep these files when uploading.
 
 If the domain is not `https://www.pato.org.pk/`, update `canonical`/`og:url` tags,
-`robots.txt` and `DOMAIN` in `tools/build_sitemap.py`, then rebuild the sitemap.
+`robots.txt` and `DOMAIN` in `tools/build_pages.py`, `tools/build_sitemap.py` and
+`tools/sync_layout.py`, then run the build.
+
+### After launch
+1. Add the site to Google Search Console and Bing Webmaster Tools and submit
+   `https://www.pato.org.pk/sitemap.xml`.
+2. Create or claim a Google Business Profile for the Islamabad office.
+3. Ask members to link to their PATO profile page (`members/<id>.html`).
 
 ## Structure
     index.html               Homepage
     about.html …             One file per page (see docs/SITEMAP.md)
-    member.html, news-post.html   Templates filled from JSON (?id=…)
+    member.html, news-post.html   Layout templates for members/ and news/ (also
+                             forward old ?id= links)
     _layout/header.html      Header + dropdown menus (shared)
     _layout/footer.html      Footer (shared)
     _layout/page-template.html   Starting point for a new page
@@ -34,20 +45,28 @@ If the domain is not `https://www.pato.org.pk/`, update `canonical`/`og:url` tag
     data/news.json           News, notices and events
     data/circulars.json      Downloads
     downloads/               PDFs (Annual Magazine 2025)
-    tools/sync_layout.py     Copies the shared header/footer into every page
+    members/, news/          Generated pages (do not edit by hand)
+    tools/build.py           Runs all build steps below
+    tools/sync_layout.py     Shared header/footer, asset versions, breadcrumb data
+    tools/build_pages.py     One page per member and news post
     tools/build_sitemap.py   Regenerates sitemap.xml
+    .htaccess, _redirects    Redirects from old URLs, 404 page, caching
 
 ## Staff tasks
-**Edit the menu or footer:** change `_layout/header.html` or `_layout/footer.html`,
-then run `python tools/sync_layout.py` so every page gets the update.
+After any change below, run **`python tools/build.py`**. It stamps the shared
+header/footer into every page, versions CSS/JS links, rebuilds the member and
+news pages, and regenerates the sitemap.
+
+**Edit the menu or footer:** change `_layout/header.html` or `_layout/footer.html`.
 
 **Add a news post:** in `data/news.json` copy a post and change `id` (unique, used in
 the URL), `date` (YYYY-MM-DD), `category` (news | notice | event), `title`, `excerpt`,
-`body`, and optionally `image`. The newest three appear on the homepage. Then run
-`python tools/build_sitemap.py`.
+`body`, and optionally `image`. The newest three appear on the homepage. Each post
+gets its own page at `news/<id>.html` when you run the build.
 
 **Add or update a member:** edit `data/members.json` (`id` is the URL slug and must be
-unique). Update `"updated"` to today's date, then run `python tools/build_sitemap.py`.
+unique) and update `"updated"` to today's date. Each member gets a page at
+`members/<id>.html` when you run the build.
 
 **Forms:** contact, complaint and membership forms open the visitor's email app,
 addressed to pato.secretariat@gmail.com. To receive submissions directly instead, create a

@@ -22,6 +22,8 @@ links get a ?v=<hash> so browsers always load the latest version. Run it
 after editing any CSS or JS file too.
 """
 import hashlib
+import html
+import json
 import pathlib
 import re
 import sys
@@ -67,6 +69,29 @@ def version_assets(text):
     return re.sub(r'\b(href|src)="((?:css|js)/[\w./-]+\.(?:css|js))(?:\?v=\w+)?"', repl, text)
 
 
+DOMAIN = "https://www.pato.org.pk/"
+NO_CRUMB_LD = {"404.html", "member.html", "news-post.html"}  # not indexed
+
+
+def breadcrumb_ld(text, name):
+    """schema.org BreadcrumbList built from the page's visible breadcrumb, so
+    Google can show 'pato.org.pk › News & events' in results."""
+    text = re.sub(r'\n  <script type="application/ld\+json" data-ld="breadcrumb">.*?</script>', "", text, flags=re.S)
+    ol = re.search(r'<ol class="breadcrumb"[^>]*>(.*?)</ol>', text, re.S)
+    if not ol or name in NO_CRUMB_LD:
+        return text
+    items = []
+    for li in re.findall(r"<li[^>]*>(.*?)</li>", ol.group(1), re.S):
+        a = re.search(r'<a href="([^"]+)">(.*?)</a>', li, re.S)
+        label = re.sub(r"<[^>]+>", "", a.group(2) if a else li).strip()
+        href = a.group(1) if a else name
+        url = DOMAIN if href == "index.html" else DOMAIN + href
+        items.append({"@type": "ListItem", "position": len(items) + 1, "name": html.unescape(label), "item": url})
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+    tag = '\n  <script type="application/ld+json" data-ld="breadcrumb">%s</script>' % json.dumps(ld, ensure_ascii=False)
+    return text.replace("\n</head>", tag + "\n</head>", 1)
+
+
 def sync(path):
     text = path.read_text(encoding="utf-8")
     body = re.search(r"<body([^>]*)>", text)
@@ -77,6 +102,7 @@ def sync(path):
     new = re.sub(BLOCK.format("HEADER"), lambda m: m.group(1) + header + m.group(3), text, flags=re.S)
     new = re.sub(BLOCK.format("FOOTER"), lambda m: m.group(1) + footer + m.group(3), new, flags=re.S)
     new = version_assets(new)
+    new = breadcrumb_ld(new, path.name)
     if new != text:
         path.write_text(new, encoding="utf-8", newline="\n")
         print("updated", path.name)
