@@ -21,9 +21,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css?v=093954ad">
   <link rel="stylesheet" href="css/home.css?v=5e8afcc3">
-  <link rel="stylesheet" href="css/travel.css?v=ca25e694">
+  <link rel="stylesheet" href="css/blog.css?v=b5f98109">
   <script src="js/main.js?v=3b2b939c" defer></script>
-  <script src="js/news.js?v=49e9b817" defer></script>
+  <script src="js/news.js?v=0c75959b" defer></script>
 </head>
 <body data-section="news">
 <!-- LAYOUT:HEADER -->
@@ -205,38 +205,54 @@
   <!-- /LAYOUT:HEADER -->
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container"><div class="page-hero__inner">
+    <section class="post-hero">
+      <div class="container">
         <ol class="breadcrumb" aria-label="Breadcrumb">
           <li><a href="index.html">Home</a></li>
           <li><a href="news.html">News &amp; events</a></li>
-          <li aria-current="page"><span id="post-crumb">Post</span></li>
+          <li aria-current="page"><span id="post-crumb">Article</span></li>
         </ol>
-        <p class="eyebrow"><span id="post-cat">News</span></p>
-        <h1><span id="post-title">Loading…</span></h1>
-        <p class="page-hero__lead"><span id="post-date"></span></p>
-      </div></div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="post" id="post" aria-busy="true">
-          <div class="skeleton" style="min-height:360px" aria-hidden="true"></div>
-        </div>
-        <noscript><p class="empty">Please enable JavaScript to read this post, or see <a href="news.html">all news</a>.</p></noscript>
+        <p id="post-badge" class="post-hero__badge"></p>
+        <h1 id="post-title">Loading…</h1>
+        <div class="post-hero__meta" id="post-meta"></div>
       </div>
     </section>
 
-    <section class="section section--alt" id="more-news" hidden aria-labelledby="more-title">
+    <section class="section post-section">
+      <div class="container post-layout">
+        <article class="post" id="post-article" aria-busy="true">
+          <div class="skeleton" style="min-height:420px" aria-hidden="true"></div>
+        </article>
+        <noscript><p class="empty">Please enable JavaScript to read this post, or see <a href="news.html">all news</a>.</p></noscript>
+
+        <aside class="post-aside" id="post-aside" aria-label="More from PATO">
+          <div class="post-aside__box">
+            <h2 class="post-aside__title">Recent posts</h2>
+            <ul class="post-recent" id="post-recent"></ul>
+          </div>
+          <div class="post-aside__box">
+            <h2 class="post-aside__title">Categories</h2>
+            <ul class="post-cats" id="post-cats"></ul>
+          </div>
+          <div class="post-aside__box post-aside__box--cta">
+            <h2 class="post-aside__title">Booking a tour?</h2>
+            <p>Check that your operator is a licensed PATO member before you pay.</p>
+            <a class="btn btn--accent btn--block" href="verify.html">Verify a member</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="related" hidden aria-labelledby="related-title">
       <div class="container">
         <div class="section-head">
           <div class="section-head__text">
             <p class="eyebrow">Keep reading</p>
-            <h2 id="more-title" class="h2">More news</h2>
+            <h2 id="related-title" class="h2">Related articles</h2>
           </div>
           <a class="link-arrow" href="news.html">All news &amp; events <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="news-grid" id="more-list"></div>
+        <div class="blog-grid" id="related-grid"></div>
       </div>
     </section>
   </main>

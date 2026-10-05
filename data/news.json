@@ -1,35 +1,127 @@
 {
-  "_comment": "Posts taken from pato.org.pk (Elections, Press Release and homepage notices). To add a post: copy one object, give it a unique id (used in the URL), set date (YYYY-MM-DD). Newest date appears first automatically. category: news | event | notice. image is optional.",
+  "_comment": "News, notices and events (news.html, news-post.html, homepage). Newest date appears first. To add a post: copy one, give it a unique id (used in the URL) and a date (YYYY-MM-DD). category: news | notice | event. body is a list of blocks: a plain string is a paragraph, '## ' starts a subheading, '- ' starts a bullet (consecutive bullets form one list). image: path to a .webp or .jpg file. Sources: pato.org.pk Elections, Press Release and homepage notices.",
   "posts": [
+    {
+      "id": "office-bearers-take-charge-2026",
+      "category": "news",
+      "date": "2026-10-01",
+      "title": "New PATO office bearers take charge for 2026–2028",
+      "excerpt": "Najeeb Ahmed Khan begins his term as Chairman of the Pakistan Association of Tour Operators today, leading a 15-member Executive Committee elected by members across the country.",
+      "image": "images/news/office-bearers-2026-2028.webp",
+      "imageAlt": "Portraits of PATO's office bearers for 2026–2028: Najeeb Ahmed Khan, Syed Sajjad Hussain Shah, Arif Hussain, Muhammad Umar and Mumtaz Hussain",
+      "body": [
+        "The new office bearers of the Pakistan Association of Tour Operators (PATO) take charge today, 1 October 2026, following the association's elections held under the Trade Organizations Rules 2013.",
+        "Under the final notification issued on 23 September 2026, the elected Executive Committee members unanimously decided the office bearers for two one-year terms.",
+        "## 1 October 2026 to 30 September 2027",
+        "- Chairman: Najeeb Ahmed Khan, Himalayan Holidays (Pvt.) Ltd.",
+        "- Senior Vice Chairman: Syed Sajjad Hussain Shah, Cox & Kings Pakistan",
+        "- Vice Chairman: Arif Hussain, Exploria",
+        "## 1 October 2027 to 30 September 2028",
+        "- Chairman: Najeeb Ahmed Khan, Himalayan Holidays (Pvt.) Ltd.",
+        "- Vice Chairman: Muhammad Umar, Discover Pakistan",
+        "- Vice Chairman: Mumtaz Hussain, Hunza Lounge Adventures",
+        "## The Executive Committee",
+        "The office bearers lead a 15-member Executive Committee elected by PATO's member companies. Capt. Niaz Ahmed of Adventours serves as an ex-officio member.",
+        "The full committee, with photographs, is listed on the Executive Committee page. Members can reach the office bearers through the PATO secretariat in Islamabad on +92 51 2745981 or at pato.secretariat@gmail.com."
+      ]
+    },
     {
       "id": "election-results-2026-2028",
       "category": "notice",
       "date": "2026-09-23",
-      "title": "Elected Executive Committee and office bearers 2026–2028",
-      "excerpt": "Najeeb Ahmed Khan (Himalayan Holidays) is Chairman, with Syed Sajjad Hussain Shah as Senior Vice Chairman. Results were announced at the AGM on 23 September.",
-      "image": "images/pato-members-group.webp",
+      "title": "Final results: Executive Committee and office bearers 2026–2028",
+      "excerpt": "Results of the PATO elections were announced at the Annual General Meeting on 23 September 2026. Najeeb Ahmed Khan of Himalayan Holidays is Chairman.",
+      "image": "images/news/pato-members-meeting.webp",
       "imageAlt": "PATO members gathered at an association meeting",
-      "body": "With reference to DGTO Trade Organizations Rule 18(14), the elected Executive Committee members unanimously decided the office bearers on 20 September 2026. From 1 October 2026 to 30 September 2027: Chairman Najeeb Ahmed Khan (Himalayan Holidays), Vice Chairmen Syed Sajjad Hussain Shah (Cox & Kings Pakistan) and Arif Hussain (Exploria). From 1 October 2027 to 30 September 2028: Chairman Najeeb Ahmed Khan, Vice Chairmen Muhammad Umar (Discover Pakistan) and Mumtaz Hussain (Hunza Lounge Adventures). Election Commission: Bilal Ahmad (Chief Election Commissioner), Javed Akhtar Awan and Syed Muhammad Tayyab."
+      "body": [
+        "The final results of the PATO elections for 2026–2028 were announced at the Annual General Meeting on 23 September 2026.",
+        "With reference to DGTO Trade Organizations Rule 18(14), the elected Executive Committee members unanimously decided the nominations for office bearers on 20 September 2026.",
+        "## Office bearers",
+        "- 2026–27: Chairman Najeeb Ahmed Khan (Himalayan Holidays), Vice Chairmen Syed Sajjad Hussain Shah (Cox & Kings Pakistan) and Arif Hussain (Exploria)",
+        "- 2027–28: Chairman Najeeb Ahmed Khan (Himalayan Holidays), Vice Chairmen Muhammad Umar (Discover Pakistan) and Mumtaz Hussain (Hunza Lounge Adventures)",
+        "## Elected Executive Committee members",
+        "- Najeeb Ahmed Khan, Himalayan Holidays",
+        "- Syed Sajjad Hussain Shah, Cox & Kings Pakistan",
+        "- Arif Hussain, Exploria",
+        "- Capt. Niaz Ahmed, Adventours (Ex-Officio Member)",
+        "- Muhammad Umar, Discover Pakistan",
+        "- Mumtaz Hussain, Hunza Lounge Adventures",
+        "- Ikram Muhammad Beg, Adventure Center Pakistan",
+        "- Ali Anwar Khan, Golden Peak Tours",
+        "- Sadruddin, Asian Gateways",
+        "- Malik Azmat Hussain, Sakura Travel",
+        "- Muhammad Ishaq Saqi, Sunrise Adventure",
+        "- Nazim Ullah Baig, Discovery Pakistan Tours",
+        "- Muhammad Iqbal, Adventure Karakoram",
+        "- Ms. Abida Asif, Black Glacier Tours",
+        "- Ms. Zehra Shallwani, Dastaan Tours",
+        "## Election Commission",
+        "The elections were conducted by a three-member Election Commission: Bilal Ahmad (Chief Election Commissioner), Javed Akhtar Awan and Syed Muhammad Tayyab.",
+        "Under the election schedule, the final results are displayed on the notice boards of PATO's offices and on this website, and submitted to the Regulator."
+      ]
+    },
+    {
+      "id": "office-bearer-polling-2026",
+      "category": "event",
+      "date": "2026-09-20",
+      "title": "Elected committee decides PATO office bearers",
+      "excerpt": "Following the members' vote, the newly elected Executive Committee met in Islamabad to choose the Chairman, Senior Vice Chairman and Vice Chairmen.",
+      "image": "images/news/office-bearer-polling-2026.webp",
+      "imageAlt": "Graphic: Polling for office bearers, 20 September 2026, Islamabad",
+      "body": [
+        "After members elected the Executive Committee on 15 September, the second stage of the PATO elections took place in Islamabad on 20 September 2026: polling for the office bearers.",
+        "## How office bearers are chosen",
+        "- Elected EC members sent nominations for the office-bearer posts, each proposed and seconded by an elected EC member and signed by the candidate, to the Election Commission by 17 September.",
+        "- The Election Commission scrutinised the nominations and displayed the list of candidates on 18 September.",
+        "- Polling for Chairman, Senior Vice Chairman and Vice Chairman was scheduled at the trade organization's office in Islamabad on 20 September.",
+        "On the day, the elected Executive Committee members decided the nominations unanimously. The results were announced at the Annual General Meeting on 23 September 2026."
+      ]
     },
     {
       "id": "election-polling-2026",
       "category": "event",
       "date": "2026-09-15",
-      "title": "Nationwide polling for the PATO Executive Committee",
-      "excerpt": "Members voted at the head office in Islamabad and at Lahore, Gilgit-Baltistan and the zonal office in Karachi, from 9:30 a.m. to 5:30 p.m.",
+      "title": "Members vote in nationwide polling for the Executive Committee",
+      "excerpt": "PATO members voted at the head office in Islamabad and at Lahore, Gilgit-Baltistan and the zonal office in Karachi, from 9:30 a.m. to 5:30 p.m.",
       "image": "images/destinations/gilgit-baltistan.webp",
-      "imageAlt": "Snow-covered peaks of the Karakoram",
-      "body": "Polling for the Executive Committee took place on 15 September 2026 at the head office in Islamabad, Lahore, Gilgit-Baltistan and the zonal office in Karachi. Votes were counted immediately after polling under the supervision of the polling officer, and the Election Commission declared provisional results. Polling for office bearers (Chairman, Senior Vice Chairman and Vice Chairman) followed on 20 September in Islamabad."
+      "imageAlt": "Snow-covered peaks of the Karakoram in Gilgit-Baltistan",
+      "body": [
+        "PATO members went to the polls on 15 September 2026 to elect the association's Executive Committee for 2026–2028.",
+        "## Polling stations",
+        "- Head Office, Islamabad",
+        "- Lahore",
+        "- Gilgit-Baltistan",
+        "- Zonal Office, Karachi",
+        "Polling ran from 9:30 a.m. to 5:30 p.m. Votes were counted immediately after polling hours under the supervision of the polling officer, in the presence of candidates' polling agents, and the Election Commission declared the provisional results.",
+        "The newly elected Executive Committee members then nominated and chose the office bearers on 20 September, ahead of the Annual General Meeting on 23 September."
+      ]
     },
     {
       "id": "election-schedule-2026-2028",
       "category": "notice",
       "date": "2026-07-06",
       "title": "Election 2026–2028: schedule announced",
-      "excerpt": "The Secretary General published the election programme under the Trade Organizations Rules 2013, with a three-member Election Commission appointed by the Executive Committee.",
+      "excerpt": "The Secretary General has published the election programme under the Trade Organizations Rules 2013, with a three-member Election Commission appointed by the Executive Committee.",
       "image": "images/destinations/punjab.webp",
-      "imageAlt": "Mughal-era architecture in Lahore, Punjab",
-      "body": "The Executive Committee, in its meeting on 5 July 2026, appointed a three-member Election Commission to conduct transparent elections: Bilal Ahmed (Vista Tourism Management Services), Javed Akhtar Awan (Oriental Links) and Syed Muhammad Tayyab (Karavan Leaders). The schedule covers the provisional and final voter lists, nominations, scrutiny, appeals to the Regulator, polling and the AGM. Members may contact the Secretary General for any further information about election affairs."
+      "imageAlt": "Badshahi Mosque in Lahore, Punjab",
+      "body": [
+        "The Secretary General of PATO has issued the programme and schedule for the association's 2026–2028 elections, under the Trade Organizations Rules 2013. The schedule has been displayed on office notice boards and the website and sent to the Regulator and all members.",
+        "## Election Commission",
+        "The Executive Committee, in its meeting on 5 July 2026, approved a three-member Election Commission to conduct transparent elections:",
+        "- Bilal Ahmed, Vista Tourism Management Services",
+        "- Javed Akhtar Awan, Oriental Links",
+        "- Syed Muhammad Tayyab, Karavan Leaders (Pvt) Limited",
+        "## Key dates",
+        "- 10 July: provisional list of eligible voters displayed",
+        "- 17 July: last date for objections to the voters' list",
+        "- 19 August: final list of voters displayed and sent to the Regulator",
+        "- 24 August: last date for Executive Committee nomination papers",
+        "- 10 September: final list of candidates issued",
+        "- 15 September: polling in Islamabad, Lahore, Gilgit-Baltistan and Karachi",
+        "- 20 September: polling for office bearers in Islamabad",
+        "- 23 September: AGM and announcement of final results",
+        "The full 25-step schedule, with the rule behind each step, is on the Elections page. If the government declares a public holiday, the last day for that step moves to the next working day. Members with questions about election affairs may contact the Secretary General."
+      ]
     },
     {
       "id": "congratulations-naiknam-karim",
@@ -39,7 +131,13 @@
       "excerpt": "The Chairman and members congratulate PATO member Naiknam Karim on winning the Hunza seat in the Gilgit-Baltistan Provincial Assembly.",
       "image": "images/hero-poster.webp",
       "imageAlt": "Autumn colours in the Hunza Valley beneath the Karakoram mountains",
-      "body": "The Chairman and all members of the Pakistan Association of Tour Operators extend their heartiest congratulations to Mr. Naiknam Karim on his successful election to the Gilgit-Baltistan Provincial Assembly from the constituency of Hunza. As a respected member of PATO and a dedicated advocate for sustainable tourism and regional development, Mr. Karim has consistently shown his commitment to promoting the tourism potential of Gilgit-Baltistan. PATO is confident he will advocate for policies that support sustainable tourism, improve infrastructure, enhance visitor experiences and create economic opportunities for local communities."
+      "body": [
+        "Islamabad, 10 June 2026. The Chairman and all members of the Pakistan Association of Tour Operators (PATO) extend their heartiest congratulations to Mr. Naiknam Karim on his successful election to the Gilgit-Baltistan Provincial Assembly from the constituency of Hunza.",
+        "Mr. Karim's victory is a matter of great pride not only for the people of Hunza but also for the tourism community across Pakistan. As a respected member of PATO and a dedicated advocate for sustainable tourism and regional development, he has consistently shown his commitment to promoting the immense tourism potential of Gilgit-Baltistan.",
+        "Hunza holds a unique position as one of Pakistan's premier tourism destinations and a gateway to landscapes, cultural heritage and adventure tourism that attract visitors from around the world. The constituency's central role in the national tourism industry makes its representation in the Provincial Assembly particularly significant for the sector's future.",
+        "PATO is confident that Mr. Karim's understanding of tourism, combined with his deep connection to the people of Hunza, will enable him to advocate for policies that support sustainable tourism, improve infrastructure, enhance visitor experiences and create economic opportunities for local communities. His presence in the Assembly will give tourism stakeholders a valuable voice in shaping tourist-friendly policies.",
+        "The Chairman and members of PATO wish Mr. Naiknam Karim every success in his new responsibilities and look forward to working closely with him on initiatives that promote tourism, economic development and prosperity for the people of Gilgit-Baltistan and Pakistan as a whole."
+      ]
     },
     {
       "id": "condolence-laura-dahlmeier",
@@ -47,9 +145,13 @@
       "date": "2025-08-02",
       "title": "Condolence message: Laura Dahlmeier",
       "excerpt": "PATO expresses its deepest sorrow at the tragic passing of Laura Dahlmeier on Laila Peak. Her loss is deeply felt by the mountaineering community in Pakistan and beyond.",
-      "image": "images/destinations/gilgit-baltistan.webp",
-      "imageAlt": "Snow-covered peaks of the Karakoram",
-      "body": "The Chairman and members of the Pakistan Association of Tour Operators express their deepest sorrow on the tragic passing of Laura Dahlmeier on Laila Peak on 29 July. Laura was not only an exceptional athlete but also a passionate mountaineer who inspired many through her courage and commitment to nature. We extend our heartfelt condolences to her family, friends and fellow climbers. May her adventurous spirit live on."
+      "image": "images/news/condolence-laura-dahlmeier.webp",
+      "imageAlt": "Laura Dahlmeier, pictured with an Olympic medal and in the mountains",
+      "body": [
+        "The Chairman and members of the Pakistan Association of Tour Operators (PATO) express their deepest sorrow on the tragic passing of Laura Dahlmeier on Laila Peak on 29 July.",
+        "Laura was not only an exceptional athlete but also a passionate mountaineer who inspired many through her courage and commitment to nature. Her untimely loss is profoundly felt by the adventure and mountaineering community in Pakistan and beyond.",
+        "We extend our heartfelt condolences to her family, friends and fellow climbers during this difficult time. May her adventurous spirit live on, and may she rest in eternal peace."
+      ]
     }
   ]
 }
