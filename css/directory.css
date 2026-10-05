@@ -1,0 +1,97 @@
+/* ==========================================================================
+   PATO — Directory & help pages
+   members.html, member.html, verify.html, complaints.html, contact.html
+   Builds on css/styles.css (design tokens + shared components).
+   ========================================================================== */
+
+/* 1. MEMBER DIRECTORY ===================================================== */
+.dir-tools {
+  display: grid; gap: var(--sp-3); padding: var(--sp-5); margin-bottom: var(--sp-5);
+  border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+@media (min-width: 800px) { .dir-tools { grid-template-columns: 2fr 1fr 1fr 1fr; align-items: end; } }
+.dir-search { position: relative; }
+.dir-search svg { position: absolute; left: 14px; bottom: 15px; width: 20px; height: 20px; color: var(--ink-500); pointer-events: none; }
+.dir-search .input { padding-left: 44px; }
+
+.dir-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.dir-count { font-size: var(--fs-small); color: var(--ink-700); }
+.dir-count strong { color: var(--ink-900); }
+.dir-clear { border: 0; background: none; padding: 6px 0; color: var(--green-700); font-weight: 600; font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.region-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-5); }
+.region-chips .chip { cursor: pointer; min-height: 36px; padding: 0 14px; font-size: var(--fs-small); }
+.region-chips .chip span { margin-left: 6px; opacity: .7; font-variant-numeric: tabular-nums; }
+
+.dir-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); grid-template-columns: 1fr; }
+@media (min-width: 640px)  { .dir-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .dir-grid { grid-template-columns: repeat(3, 1fr); } }
+.member-card .card__body { gap: var(--sp-2); padding: var(--sp-5); }
+.member-card__top { display: flex; align-items: flex-start; gap: var(--sp-3); }
+.member-card__mono {
+  flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-sm);
+  background: var(--green-50); color: var(--green-700); font-family: var(--font-head); font-weight: 600; font-size: .9375rem;
+}
+.member-card .card__title { font-size: 1.0625rem; line-height: 1.35; }
+.member-card__place { display: flex; align-items: center; gap: 6px; font-size: var(--fs-small); color: var(--ink-500); }
+.member-card__place svg { width: 15px; height: 15px; flex-shrink: 0; }
+.member-card__ids { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: var(--sp-2); }
+.member-card__ids .badge { font-variant-numeric: tabular-nums; }
+.dir-more { display: flex; justify-content: center; margin-top: var(--sp-8); }
+.dir-source { margin-top: var(--sp-8); font-size: var(--fs-small); color: var(--ink-500); }
+
+/* 2. MEMBER PROFILE ======================================================= */
+.profile { display: grid; gap: var(--sp-6); }
+@media (min-width: 1000px) { .profile { grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; } }
+.profile__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
+.profile__mono {
+  display: grid; place-items: center; width: 72px; height: 72px; border-radius: var(--r-md);
+  background: var(--gold-500); color: var(--green-950); font-family: var(--font-head); font-weight: 700; font-size: 1.5rem;
+}
+.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.contact-list li { display: grid; grid-template-columns: 40px 1fr; gap: var(--sp-3); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.contact-list li:last-child { border-bottom: 0; }
+.contact-list .icon-tile { width: 40px; height: 40px; border-radius: var(--r-sm); }
+.contact-list .icon-tile svg { width: 20px; height: 20px; }
+.contact-list dt, .contact-list__label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-500); }
+.contact-list__value { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 2px; color: var(--ink-900); overflow-wrap: anywhere; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0; font-size: .9375rem; }
+.facts dt { color: var(--ink-500); }
+.facts dd { margin: 0; font-weight: 600; color: var(--ink-900); overflow-wrap: anywhere; }
+.profile__actions { display: grid; gap: var(--sp-3); margin-top: var(--sp-5); }
+.back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--sp-6); font-weight: 600; color: var(--green-700); text-decoration: none; }
+.back-link svg { width: 18px; height: 18px; }
+
+/* 3. VERIFY PAGE ========================================================== */
+.verify-page { display: grid; gap: var(--sp-10); align-items: start; }
+@media (min-width: 1000px) { .verify-page { grid-template-columns: 1.1fr 1fr; gap: var(--sp-16); } }
+
+/* 4. STEPS (complaints) ==================================================== */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); counter-reset: step; }
+@media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.steps li { position: relative; padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); counter-increment: step; }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: var(--sp-4);
+  border-radius: 50%; background: var(--green-700); color: #fff; font-family: var(--font-head); font-weight: 600;
+}
+.steps h3 { font-size: 1.0625rem; margin-bottom: var(--sp-2); }
+.steps p { font-size: .9375rem; color: var(--ink-700); }
+
+.form-card { padding: clamp(24px, 3vw, 40px); border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-md); }
+.form-card h2 { margin-bottom: var(--sp-2); }
+.form-card > p { margin-bottom: var(--sp-6); color: var(--ink-700); }
+.radio-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.radio-row label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: .9375rem; font-weight: 500; }
+.radio-row input { accent-color: var(--green-700); width: 18px; height: 18px; }
+.radio-row label:has(input:checked) { border-color: var(--green-700); background: var(--green-50); }
+fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset.field legend { padding: 0; margin-bottom: 6px; }
+
+/* 5. CONTACT PAGE ========================================================= */
+.contact-layout { display: grid; gap: var(--sp-8); align-items: start; }
+@media (min-width: 1000px) { .contact-layout { grid-template-columns: 1fr 1.2fr; gap: var(--sp-12); } }
+.map-frame { display: block; width: 100%; height: 300px; border: 0; border-radius: var(--r-lg); background: var(--bg-alt); }
+.quick-links .card__body { gap: var(--sp-2); }
+.quick-links .card__title { font-size: 1.0625rem; }
+.quick-links p { font-size: .9375rem; color: var(--ink-700); }
+.dir-note { padding: var(--sp-4); border-radius: var(--r-md); background: var(--bg-alt); font-size: var(--fs-small); color: var(--ink-700); }
