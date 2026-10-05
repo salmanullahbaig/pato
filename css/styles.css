@@ -293,8 +293,15 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 /* Mega menus: a full-width panel of photo tiles under the header, with a row
    of extra links below. Open on hover (mouse) or click/Enter (touch, keyboard)
    via js/main.js. The panel is positioned against .site-header.          */
-.nav__item { position: static; }
-.nav__trigger { gap: 4px; border: 0; background: none; cursor: pointer; }
+.nav__item { position: static; display: flex; align-items: center; }
+.nav__link--parent { padding-right: 2px; }
+.nav__trigger {
+  display: inline-grid; place-items: center; width: 26px; height: 44px; margin-right: 6px; padding: 0;
+  border: 0; border-radius: var(--r-sm); background: none; color: var(--ink-900); cursor: pointer;
+}
+.nav__trigger:hover { color: var(--green-700); }
+.site-header--overlay:not(.is-scrolled) .nav__trigger { color: #fff; }
+.site-header--overlay:has(.nav__item:hover .mega) .nav__trigger, .site-header--overlay.menu-open .nav__trigger { color: var(--ink-900); }
 .nav__chev { width: 14px; height: 14px; opacity: .7; transition: transform .2s var(--ease); }
 .nav__trigger[aria-expanded="true"] .nav__chev, .nav__item.is-open .nav__chev { transform: rotate(180deg); }
 
