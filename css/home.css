@@ -145,17 +145,31 @@
 .stat--badge span { font-size: var(--fs-small); color: rgba(255,255,255,.8); }
 
 /* Recognition logos strip */
-.recognised { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-4) var(--sp-8); padding: var(--sp-8) 0 0; }
-.recognised__title { width: 100%; text-align: center; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500); }
-.logo-slot {
-  display: grid; place-items: center; height: 52px; min-width: 132px; padding: 0 18px;
-  border-radius: var(--r-md); border: 1px dashed var(--ink-300); color: var(--ink-500);
-  font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-  filter: grayscale(1); opacity: .85; transition: filter .3s, opacity .3s;
+.recognised { padding: var(--sp-10) 0 0; }
+/* Credential badges: emblem, relationship, short name, full name */
+.creds { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 700px)  { .creds { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .creds { grid-template-columns: repeat(5, 1fr); gap: var(--sp-4); } }
+.cred {
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 4px;
+  padding: var(--sp-5) var(--sp-4) var(--sp-5); border-radius: var(--r-lg); text-align: center;
+  background: var(--surface); border: 1px solid var(--line);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
 }
-.logo-slot:hover { filter: none; opacity: 1; }
-/* Text chip used until official partner logos are supplied */
-.logo-slot--text { height: auto; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-700); text-transform: none; letter-spacing: 0; font-size: var(--fs-small); text-align: center; filter: none; opacity: 1; }
+.cred:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--green-100); }
+.cred__seal {
+  display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 8px; border-radius: 50%;
+  background: var(--green-700); color: var(--gold-500);
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--gold-500);
+}
+.cred__seal svg { width: 28px; height: 28px; }
+.cred__role { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-600); }
+.cred__name { font-family: var(--font-head); font-size: 1.375rem; font-weight: 700; letter-spacing: .02em; line-height: 1.1; color: var(--ink-900); }
+.cred__full { font-size: var(--fs-xs); line-height: 1.4; color: var(--ink-500); }
+/* five badges in a 2-column grid: centre the last one */
+@media (max-width: 699px) { .cred:last-child { grid-column: 1 / -1; max-width: 50%; justify-self: center; width: 100%; } }
+@media (min-width: 700px) and (max-width: 1099px) { .creds { grid-template-columns: repeat(6, 1fr); } .cred { grid-column: span 2; } .cred:nth-child(4) { grid-column: 2 / span 2; } }
+.recognised__title { margin-bottom: var(--sp-5); text-align: center; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500); }
 
 /* 2b. WHAT PATO DOES ===================================================== */
 .work-grid { display: grid; gap: var(--sp-4); grid-template-columns: 1fr; }
