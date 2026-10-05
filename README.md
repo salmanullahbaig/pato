@@ -33,5 +33,7 @@ The newest three posts appear on the homepage automatically.
 
 ## Placeholders
 Everything with a dashed gold outline (`.ph`) or `[square brackets]` is placeholder
-content to confirm with PATO. All members and news are SAMPLE data.
+content to confirm with PATO. Members are SAMPLE data; news, office bearers, contact
+details and "What PATO does" come from pato.org.pk (Oct 2026). Leader photos, the
+members group photo, the AJK image and favicon are taken from pato.org.pk too.
 Before launch: replace content, then delete section 8 in `css/styles.css`.
