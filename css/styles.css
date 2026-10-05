@@ -366,7 +366,8 @@ body.nav-open { overflow: hidden; }
 .page-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--green-900); color: #fff; padding-block: clamp(40px, 6vw, 88px); }
 .page-hero::after { content: ""; position: absolute; right: -40px; bottom: -1px; z-index: -1; width: min(640px, 80%); height: 70%; background: var(--green-800);
   clip-path: polygon(0 100%, 18% 45%, 30% 70%, 52% 10%, 68% 55%, 80% 35%, 100% 75%, 100% 100%); opacity: .55; }
-.page-hero__inner { display: grid; gap: var(--sp-4); max-width: 760px; }
+.page-hero__inner { display: grid; gap: var(--sp-4); }
+.page-hero__inner > * { max-width: 760px; } /* text stays readable but aligns with the page content */
 .page-hero h1 { color: #fff; font-size: var(--fs-h1); }
 .page-hero__lead { font-size: var(--fs-lead); line-height: 1.6; color: rgba(255,255,255,.86); max-width: 62ch; }
 .page-hero .eyebrow { color: var(--gold-200); }
