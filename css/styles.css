@@ -386,6 +386,7 @@ body.nav-open { overflow: hidden; }
 
 /* Two-column layout: sticky side nav + content */
 .with-aside { display: grid; gap: var(--sp-10); }
+.with-aside > * { min-width: 0; } /* lets wide tables scroll inside instead of stretching the page */
 @media (min-width: 1000px) { .with-aside { grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-16); } }
 .aside-nav { align-self: start; }
 @media (min-width: 1000px) { .aside-nav { position: sticky; top: calc(var(--header-h) + 24px); } }
