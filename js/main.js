@@ -153,6 +153,38 @@
     item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) closeMenus(); });
   });
 
+  /* ---------- Sliding mega menu (News & Events) ----------
+     Arrows move one tile at a time. While the menu is open the row also
+     moves right every 3 s (back to the start after the last tile); it
+     pauses while the pointer is on a tile or focus is inside, and stays
+     still for reduced-motion users. Closing the menu resets it.        */
+  document.querySelectorAll('[data-slider]').forEach(function (slider) {
+    var row = slider.querySelector('.mega__tiles--slider');
+    var prev = slider.querySelector('[data-slide="-1"]');
+    var next = slider.querySelector('[data-slide="1"]');
+    var mega = slider.closest('.mega');
+    var hovering = false;
+    function step() { var li = row.querySelector('li'); return li ? li.getBoundingClientRect().width + 3 : 300; }
+    function atEnd() { return row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; }
+    function update() { prev.disabled = row.scrollLeft <= 4; next.disabled = atEnd(); }
+    function go(dir) { row.scrollBy({ left: dir * step(), behavior: reduceMotionSlider ? 'auto' : 'smooth' }); }
+    var reduceMotionSlider = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    row.addEventListener('scroll', update, { passive: true });
+    row.addEventListener('mouseenter', function () { hovering = true; });
+    row.addEventListener('mouseleave', function () { hovering = false; });
+    var wasOpen = false;
+    setInterval(function () {
+      var open = getComputedStyle(mega).visibility === 'visible';
+      if (!open) { if (wasOpen) { row.scrollLeft = 0; update(); } wasOpen = false; return; }
+      if (!wasOpen) { wasOpen = true; update(); return; }   // give the menu a moment before the first move
+      if (reduceMotionSlider || hovering || slider.contains(document.activeElement)) return;
+      if (atEnd()) row.scrollTo({ left: 0, behavior: 'smooth' }); else go(1);
+    }, 3000);
+    update();
+  });
+
   /* ---------- Overlay header becomes solid after scrolling ---------- */
   var header = document.querySelector('.site-header--overlay');
   if (header) {
