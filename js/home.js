@@ -10,7 +10,8 @@
 
 
   /* 0. BACKGROUND VIDEOS (hero + "How can we help" cards) ================
-     - Hero: portrait phones get the 9:16 file, everything else 16:9
+     - Hero: portrait phones get the 9:16 file, everything else 16:9;
+       screens wider than 1280 device pixels get Full HD unless on 3G
      - Each video loads only when it nears the screen and pauses when it
        leaves, so off-screen clips never use data or battery
      - Skipped for reduced-motion users and Data Saver / 2G connections
@@ -22,11 +23,16 @@
   var heroVideo = document.querySelector('.hero__video');
   var pauseBtn = document.querySelector('.hero__pause');
   var portrait = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
+  var hdScreen = window.innerWidth * (window.devicePixelRatio || 1) > 1280 &&
+                 !/3g$/.test(conn.effectiveType || '');
   var userPaused = false;
   var bgVideos = [];   // { el, visible }
 
   function srcFor(el) {
-    if (el === heroVideo) return el.getAttribute(portrait.matches ? 'data-src-mobile' : 'data-src-desktop');
+    if (el === heroVideo) {
+      if (portrait.matches) return el.getAttribute('data-src-mobile');
+      return el.getAttribute(hdScreen ? 'data-src-hd' : 'data-src-desktop');
+    }
     return el.getAttribute('data-src');
   }
   function sync(v) {
