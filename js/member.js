@@ -107,7 +107,7 @@
               '<a class="btn btn--primary btn--block" href="verify.html?no=' + encodeURIComponent(m.licenceNo || m.patoNo || m.name) + '">Link to verification</a>' +
             '</div>' +
           '</div>' +
-          '<p class="dir-note">PATO does not take bookings; your contract is with the member operator. Membership confirms a company is licensed and bound by PATO’s code of conduct. It is not a guarantee of an operator’s finances, so always book against a written contract.</p>' +
+          '<p class="dir-note">PATO membership confirms a company is licensed and bound by PATO’s code of conduct. It is not a guarantee of an operator’s finances, so always book against a written contract.</p>' +
           '<p class="small"><a href="complaints.html">Report a problem with this listing</a></p>' +
         '</aside>' +
       '</div>';
