@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="72" viewBox="0 0 240 72" role="img" aria-labelledby="t">
+  <title id="t">Verified PATO member. Click to check this company's licence.</title>
+  <rect width="240" height="72" rx="14" fill="#0E6B3A"/>
+  <rect x="1" y="1" width="238" height="70" rx="13" fill="none" stroke="#E8B63A" stroke-opacity=".55" stroke-width="2"/>
+  <g transform="translate(12 12)">
+    <path d="M24 2l4.8 3.5 5.9-.5 2.2 5.5 5.5 2.2-.5 5.9L45.4 24l-3.5 4.8.5 5.9-5.5 2.2-2.2 5.5-5.9-.5L24 45.4l-4.8-3.5-5.9.5-2.2-5.5-5.5-2.2.5-5.9L2.6 24l3.5-4.8-.5-5.9 5.5-2.2 2.2-5.5 5.9.5z" fill="#E8B63A"/>
+    <path d="M16.3 24.4l5.2 5.2 10.3-10.7" fill="none" stroke="#04261A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Poppins, 'Segoe UI', Arial, Helvetica, sans-serif">
+    <text x="70" y="25" fill="#F6DFA3" font-size="10" font-weight="600" letter-spacing="1.6">VERIFIED MEMBER</text>
+    <text x="70" y="47" fill="#FFFFFF" font-size="21" font-weight="700" letter-spacing=".5">PATO</text>
+    <text x="70" y="61" fill="#DCEFE3" font-size="9.5">Click to check our licence ›</text>
+  </g>
+</svg>

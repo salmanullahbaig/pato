@@ -7,6 +7,10 @@ data/news.json). Each page has its own <title>, description, canonical URL,
 Open Graph tags and schema.org structured data, and its content is in the
 HTML itself, so search engines can index every company and article.
 
+Also writes members/qr/<id>.svg: a QR code that opens the member's live
+verification. This needs the qrcode package (pip install qrcode); without
+it the existing QR files are left as they are and a warning is printed.
+
 The layout comes from member.html and news-post.html (already stamped with the
 shared header/footer by sync_layout.py), so run sync_layout.py first. Run this
 after adding or editing members or posts, then run build_sitemap.py.
@@ -122,6 +126,69 @@ def icon(name):
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></span>' % ICONS[name])
 
 
+def verify_url(m):
+    return DOMAIN + "verify.html?no=" + quote(str(m.get("licenceNo") or m.get("patoNo") or m["name"]))
+
+
+def qr_svg(text):
+    """Compact SVG QR code (one path, horizontal runs merged), or None if the
+    qrcode package isn't installed."""
+    try:
+        import qrcode
+    except ImportError:
+        return None
+    qr = qrcode.QRCode(border=2, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    qr.add_data(text)
+    qr.make(fit=True)
+    grid = qr.get_matrix()
+    d = []
+    for y, line in enumerate(grid):
+        x = 0
+        while x < len(line):
+            if line[x]:
+                start = x
+                while x < len(line) and line[x]:
+                    x += 1
+                d.append("M%d %dh%dv1h-%dz" % (start, y, x - start, x - start))
+            else:
+                x += 1
+    n = len(grid)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" shape-rendering="crispEdges">'
+            '<rect width="%d" height="%d" fill="#fff"/><path fill="#04261A" d="%s"/></svg>\n'
+            % (n, n, n * 8, n * 8, n, n, "".join(d)))
+
+
+def badge_panel(m):
+    url = verify_url(m)
+    code = ('<a href="%s" target="_blank" rel="noopener"><img src="%simages/badge/pato-member-badge.svg" '
+            'alt="Verified PATO member: check our licence" width="240" height="72"></a>' % (url, DOMAIN))
+    return '''<div class="panel badge-panel">
+              <h3>PATO member badge</h3>
+              <p class="small">Is this your company? Add the badge to your website, and print the QR code on brochures, invoices and your office door. Both open your live entry in the PATO register.</p>
+              <img class="badge-panel__badge" src="images/badge/pato-member-badge.svg" alt="Verified PATO member badge" width="240" height="72" loading="lazy">
+              <div class="badge-panel__qr"><img src="members/qr/%(id)s.svg" alt="QR code linking to the PATO verification of %(name)s" width="148" height="148" loading="lazy"></div>
+              <a class="btn btn--outline btn--block btn--sm" href="members/qr/%(id)s.svg" download="pato-member-qr-%(id)s.svg">Download QR code</a>
+              <label class="label badge-panel__label" for="badge-code">Code for your website</label>
+              <textarea class="textarea badge-panel__code" id="badge-code" rows="4" readonly>%(code)s</textarea>
+              <button class="btn btn--primary btn--block btn--sm" type="button" data-copy-from="badge-code">Copy code</button>
+              <p class="small badge-panel__msg" role="status" aria-live="polite"></p>
+            </div>''' % {"id": esc(m["id"]), "name": esc(m["name"]), "code": esc(code)}
+
+
+COPY_SCRIPT = '''
+  <script>
+    document.querySelectorAll('[data-copy-from]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var box = document.getElementById(b.getAttribute('data-copy-from')), msg = b.parentNode.querySelector('.badge-panel__msg');
+        box.select();
+        (navigator.clipboard ? navigator.clipboard.writeText(box.value) : Promise.reject()).then(
+          function () { msg.textContent = 'Code copied. Paste it into your website.'; },
+          function () { msg.textContent = 'Press Ctrl+C (or Cmd+C) to copy the selected code.'; });
+      });
+    });
+  </script>'''
+
+
 def row(name, label, value):
     return ('<li>%s<div><span class="contact-list__label">%s</span><p class="contact-list__value">%s</p></div></li>'
             % (icon(name), label, value))
@@ -187,6 +254,7 @@ def member_page(tpl, m):
             <p class="dir-note">PATO membership confirms a company is licensed and bound by PATO’s code of conduct. It is not a guarantee of an operator’s finances, so always book against a written contract.</p>
             <p class="small">%(region)s</p>
             <p class="small"><a href="complaints.html">Report a problem with this listing</a></p>
+            %(badge)s
           </aside>
         </div>
       </div>
@@ -198,9 +266,9 @@ def member_page(tpl, m):
             "<dt>PATO reg. no.</dt><dd>%s</dd>" % esc(m["patoNo"]) if m.get("patoNo") else "",
             "<dt>DTS licence no.</dt><dd>%s</dd>" % esc(m["licenceNo"]) if m.get("licenceNo") else "",
             "<dt>Based in</dt><dd>%s</dd>" % esc(place) if place else ""]),
-        "vq": verify_q, "region": region_link}
+        "vq": verify_q, "region": region_link, "badge": badge_panel(m)}
 
-    page = drop_script(replace_main(tpl, main), "member.js")
+    page = drop_script(replace_main(tpl, main + COPY_SCRIPT), "member.js")
     page = set_head(page, title, desc, url)
     biz = {"@context": "https://schema.org", "@type": "TravelAgency", "name": m["name"], "url": url,
            "memberOf": {"@type": "Organization", "name": "Pakistan Association of Tour Operators", "url": DOMAIN}}
@@ -379,6 +447,23 @@ def news_page(tpl, posts, i):
 
 
 # ---------------------------------------------------------------- main
+def write_qr(members):
+    if qr_svg("test") is None:
+        print("WARNING: qrcode package not installed (pip install qrcode); member QR codes not updated")
+        return
+    out = ROOT / "members" / "qr"
+    out.mkdir(exist_ok=True)
+    keep = set()
+    for m in members:
+        name = m["id"] + ".svg"
+        keep.add(name)
+        (out / name).write_text(qr_svg(verify_url(m)), encoding="utf-8", newline="\n")
+    for old in out.glob("*.svg"):
+        if old.name not in keep:
+            old.unlink()
+    print("members/qr/: %d QR codes" % len(keep))
+
+
 def main():
     members = json.loads((ROOT / "data" / "members.json").read_text(encoding="utf-8"))["members"]
     news = json.loads((ROOT / "data" / "news.json").read_text(encoding="utf-8"))["posts"]
@@ -386,6 +471,7 @@ def main():
     mtpl = (ROOT / "member.html").read_text(encoding="utf-8")
     ntpl = (ROOT / "news-post.html").read_text(encoding="utf-8")
     write("members", [(m["id"] + ".html", member_page(mtpl, m)) for m in members])
+    write_qr(members)
     write("news", [(p["id"] + ".html", news_page(ntpl, news, i)) for i, p in enumerate(news)])
 
 

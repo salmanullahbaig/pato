@@ -59,6 +59,14 @@
 .facts dt { color: var(--ink-500); }
 .facts dd { margin: 0; font-weight: 600; color: var(--ink-900); overflow-wrap: anywhere; }
 .profile__actions { display: grid; gap: var(--sp-3); margin-top: var(--sp-5); }
+.badge-panel { display: grid; gap: var(--sp-3); }
+.badge-panel h3 { margin-bottom: 0; }
+.badge-panel__badge { display: block; width: 100%; max-width: 240px; height: auto; }
+.badge-panel__qr { justify-self: start; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+.badge-panel__qr img { display: block; width: 148px; height: 148px; }
+.badge-panel__label { margin-top: var(--sp-2); }
+.badge-panel__code { min-height: 0; font-family: ui-monospace, Consolas, monospace; font-size: .75rem; line-height: 1.5; color: var(--ink-500); }
+.badge-panel__msg { min-height: 1.4em; color: var(--green-700); font-weight: 500; }
 .back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--sp-6); font-weight: 600; color: var(--green-700); text-decoration: none; }
 .back-link svg { width: 18px; height: 18px; }
 

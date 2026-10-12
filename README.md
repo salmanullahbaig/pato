@@ -66,7 +66,10 @@ gets its own page at `news/<id>.html` when you run the build.
 
 **Add or update a member:** edit `data/members.json` (`id` is the URL slug and must be
 unique) and update `"updated"` to today's date. Each member gets a page at
-`members/<id>.html` when you run the build.
+`members/<id>.html` when you run the build, plus a QR code at `members/qr/<id>.svg`
+that opens their verification (needs `pip install qrcode` once). The profile page
+shows the member badge (`images/badge/pato-member-badge.svg`), the QR code and the
+code members paste into their own website.
 
 **Forms:** contact, complaint and membership forms open the visitor's email app,
 addressed to pato.secretariat@gmail.com. To receive submissions directly instead, create a

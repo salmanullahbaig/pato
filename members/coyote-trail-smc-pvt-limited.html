@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../css/styles.css?v=e6f23f57">
-  <link rel="stylesheet" href="../css/directory.css?v=8a8df775">
+  <link rel="stylesheet" href="../css/directory.css?v=3467513f">
   <script src="../js/main.js?v=ece60598" defer></script>
 
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Coyote Trail (SMC-Pvt) Limited", "url": "https://www.pato.org.pk/members/coyote-trail-smc-pvt-limited.html", "memberOf": {"@type": "Organization", "name": "Pakistan Association of Tour Operators", "url": "https://www.pato.org.pk/"}, "address": {"@type": "PostalAddress", "streetAddress": "House 77/A Street-45 F-10/4 Islamabad Pakistan", "addressCountry": "PK", "addressLocality": "Islamabad", "addressRegion": "Islamabad Capital Territory"}, "telephone": "0092 51 2110591", "email": "marwatsanaullah82@gmail.com", "sameAs": ["http://www."]}</script>
@@ -241,11 +241,33 @@
             <p class="dir-note">PATO membership confirms a company is licensed and bound by PATO’s code of conduct. It is not a guarantee of an operator’s finances, so always book against a written contract.</p>
             <p class="small"><a href="../members.html?region=Islamabad%20Capital%20Territory">More operators in Islamabad Capital Territory</a></p>
             <p class="small"><a href="../complaints.html">Report a problem with this listing</a></p>
+            <div class="panel badge-panel">
+              <h3>PATO member badge</h3>
+              <p class="small">Is this your company? Add the badge to your website, and print the QR code on brochures, invoices and your office door. Both open your live entry in the PATO register.</p>
+              <img class="badge-panel__badge" src="../images/badge/pato-member-badge.svg" alt="Verified PATO member badge" width="240" height="72" loading="lazy">
+              <div class="badge-panel__qr"><img src="../members/qr/coyote-trail-smc-pvt-limited.svg" alt="QR code linking to the PATO verification of Coyote Trail (SMC-Pvt) Limited" width="148" height="148" loading="lazy"></div>
+              <a class="btn btn--outline btn--block btn--sm" href="../members/qr/coyote-trail-smc-pvt-limited.svg" download="pato-member-qr-coyote-trail-smc-pvt-limited.svg">Download QR code</a>
+              <label class="label badge-panel__label" for="badge-code">Code for your website</label>
+              <textarea class="textarea badge-panel__code" id="badge-code" rows="4" readonly>&lt;a href=&quot;https://www.pato.org.pk/verify.html?no=ID-2237&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;https://www.pato.org.pk/images/badge/pato-member-badge.svg&quot; alt=&quot;Verified PATO member: check our licence&quot; width=&quot;240&quot; height=&quot;72&quot;&gt;&lt;/a&gt;</textarea>
+              <button class="btn btn--primary btn--block btn--sm" type="button" data-copy-from="badge-code">Copy code</button>
+              <p class="small badge-panel__msg" role="status" aria-live="polite"></p>
+            </div>
           </aside>
         </div>
       </div>
     </section>
   </main>
+  <script>
+    document.querySelectorAll('[data-copy-from]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var box = document.getElementById(b.getAttribute('data-copy-from')), msg = b.parentNode.querySelector('.badge-panel__msg');
+        box.select();
+        (navigator.clipboard ? navigator.clipboard.writeText(box.value) : Promise.reject()).then(
+          function () { msg.textContent = 'Code copied. Paste it into your website.'; },
+          function () { msg.textContent = 'Press Ctrl+C (or Cmd+C) to copy the selected code.'; });
+      });
+    });
+  </script>
 
 <!-- LAYOUT:FOOTER -->
   <footer class="site-footer">
