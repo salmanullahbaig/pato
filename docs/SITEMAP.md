@@ -27,7 +27,8 @@ Static site: plain HTML, CSS and vanilla JS. Content that changes often
 │   ├── /destinations.html           Six regions
 │   │     #gilgit-baltistan #punjab #khyber-pakhtunkhwa #sindh #balochistan #azad-kashmir
 │   ├── /traveller-guide.html        Booking safely, visas, seasons, customs
-│   └── /events.html                 Tourism calendar (travel & tourism fairs)
+│   ├── /events.html                 Tourism calendar (travel & tourism fairs)
+│   └── /useful-links.html           Official sites: visas, tourism authorities, weather & safety
 │
 ├── News & Events ▾ ───────────────
 │   ├── /news.html                   All posts; ?category=news|notice|event
