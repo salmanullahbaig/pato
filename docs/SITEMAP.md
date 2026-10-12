@@ -36,6 +36,8 @@ Static site: plain HTML, CSS and vanilla JS. Content that changes often
 │   ├── /elections.html              Elections 2026–2028
 │   └── /circulars.html              Downloads (Annual Magazine 2025, documents)
 │
+├── /faq.html                        FAQ: #travellers  #operators
+│
 ├── /contact.html                    Office, map, contact form
 │
 └── Utility ───────────────────────
