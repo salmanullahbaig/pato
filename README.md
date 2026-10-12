@@ -71,7 +71,7 @@ that opens their verification (needs `pip install qrcode` once). The profile pag
 shows the member badge (`images/badge/pato-member-badge.svg`), the QR code and the
 code members paste into their own website.
 
-**Forms:** contact, complaint and membership forms open the visitor's email app,
+**Forms:** contact, complaint, membership and footer newsletter forms open the visitor's email app,
 addressed to pato.secretariat@gmail.com. To receive submissions directly instead, create a
 form at a service such as Formspree, set the form's `action` and `method="post"`, and
 remove its `data-mailto` attribute.

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=da66b786">
+  <link rel="stylesheet" href="css/styles.css?v=a308aa1d">
   <link rel="stylesheet" href="css/travel.css?v=ca25e694">
   <script src="js/main.js?v=ece60598" defer></script>
   <script src="js/events.js?v=578a1047" defer></script>
@@ -454,6 +454,16 @@
           <div class="socials">
             <a class="social--fb" href="https://www.facebook.com/pakistanassociationoftouroperators/" aria-label="PATO on Facebook" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8z"/></svg></a>
           </div>
+          <!-- Opens the visitor's email app like the other forms. To collect sign-ups in a
+               mailing-list service (Mailchimp, Brevo…), set its action/method and remove data-mailto. -->
+          <form class="newsletter" data-mailto="pato.secretariat@gmail.com" data-subject="Newsletter sign-up" style="margin-top:28px">
+            <label class="footer-title" for="nl-email" style="margin:0">Get PATO news by email</label>
+            <div class="newsletter__row">
+              <input class="input" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
+              <button class="btn btn--accent" type="submit">Sign up</button>
+            </div>
+            <p class="form-status newsletter__msg" role="status" aria-live="polite"></p>
+          </form>
         </div>
 
         <nav aria-label="Association">
