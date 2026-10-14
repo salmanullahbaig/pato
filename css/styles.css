@@ -274,15 +274,22 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 .site-header--overlay:not(.is-scrolled) .nav-toggle { color: #fff; border-color: rgba(255,255,255,.4); }
 .site-header.is-scrolled { position: fixed; background: rgba(255,255,255,.96); backdrop-filter: saturate(1.4) blur(12px); border-color: var(--line); box-shadow: var(--shadow-sm); }
 
-/* Logo lockup: the PATO emblem with the full name set below it */
-.brand { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; padding: 6px 12px; border-radius: 12px; background: #fff; text-decoration: none; }
-.brand__emblem { height: 30px; width: auto; }
-.brand__name { display: grid; justify-items: center; font-family: var(--font-head); font-size: 9px; font-weight: 600; line-height: 1.15; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; color: var(--green-700); }
+/* Logo lockup: the PATO mark (emblem + spaced "PATO") with the full name beside it.
+   No background box: white over the homepage hero, brand colours on white. */
+.brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; color: var(--ink-900); text-decoration: none; }
+.brand__mark { display: grid; gap: 3px; width: 40px; }
+.brand__emblem { display: block; width: 100%; height: auto; }
+.brand__pato { display: flex; justify-content: space-between; padding-inline: 1px; font-family: var(--font-head); font-size: 8px; font-weight: 700; line-height: 1; }
+.brand__name { display: grid; padding-left: 10px; border-left: 1px solid currentColor; border-color: rgba(0, 127, 62, .3); font-family: var(--font-head); font-size: 11px; font-weight: 600; line-height: 1.3; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; color: var(--green-700); }
 @media (min-width: 1200px) {
-  .brand { padding: 6px 14px; }
-  .brand__emblem { height: 38px; }
-  .brand__name { font-size: 10.5px; }
+  .brand { gap: 12px; }
+  .brand__mark { width: 50px; }
+  .brand__pato { font-size: 9px; }
+  .brand__name { padding-left: 12px; font-size: 12.5px; }
 }
+.site-header--overlay:not(.is-scrolled):not(.menu-open):not(:has(.nav__item:hover .mega)) .brand,
+.site-header--overlay:not(.is-scrolled):not(.menu-open):not(:has(.nav__item:hover .mega)) .brand__name,
+.site-footer .brand, .site-footer .brand__name { color: #fff; border-color: rgba(255, 255, 255, .35); }
 
 .nav { display: none; }
 .nav__list { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
