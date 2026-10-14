@@ -14,11 +14,11 @@
 /* 1. DESIGN TOKENS ======================================================== */
 :root {
   /* Brand */
-  --green-950: #04261A;   /* footer, deepest surfaces */
-  --green-900: #073D22;
-  --green-800: #0A5530;   /* primary hover */
-  --green-700: #0E6B3A;   /* PRIMARY brand green */
-  --green-500: #2E9A5E;
+  --green-950: #02261A;   /* footer, deepest surfaces */
+  --green-900: #023D20;
+  --green-800: #00632F;   /* primary hover */
+  --green-700: #007F3E;   /* PRIMARY brand green (from the PATO logo) */
+  --green-500: #1F9E5A;
   --green-100: #DCEFE3;
   --green-50:  #EEF7F1;
 
@@ -38,7 +38,7 @@
   --surface: #FFFFFF;
 
   /* Status */
-  --success: #0E6B3A;
+  --success: #007F3E;
   --warning: #9A6A00;
   --danger:  #B42318;
   --danger-50: #FEF1F0;
@@ -254,7 +254,7 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 }
 .input::placeholder { color: #8A949C; }
 .input:hover, .select:hover, .textarea:hover { border-color: var(--ink-300); }
-.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--green-700); box-shadow: 0 0 0 4px rgba(14, 107, 58, .14); }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--green-700); box-shadow: 0 0 0 4px rgba(0, 127, 62, .14); }
 .input[aria-invalid="true"] { border-color: var(--danger); }
 .hint { font-size: var(--fs-xs); color: var(--ink-500); }
 .error-text { font-size: var(--fs-xs); color: var(--danger); font-weight: 500; }
@@ -274,9 +274,15 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 .site-header--overlay:not(.is-scrolled) .nav-toggle { color: #fff; border-color: rgba(255,255,255,.4); }
 .site-header.is-scrolled { position: fixed; background: rgba(255,255,255,.96); backdrop-filter: saturate(1.4) blur(12px); border-color: var(--line); box-shadow: var(--shadow-sm); }
 
-.brand { display: inline-flex; align-items: center; flex-shrink: 0; padding: 8px 12px; border-radius: 12px; background: #fff; }
-.brand img { height: 38px; width: auto; }
-@media (min-width: 1200px) { .brand img { height: 44px; } }
+/* Logo lockup: the PATO emblem with the full name set below it */
+.brand { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; padding: 6px 12px; border-radius: 12px; background: #fff; text-decoration: none; }
+.brand__emblem { height: 30px; width: auto; }
+.brand__name { display: grid; justify-items: center; font-family: var(--font-head); font-size: 9px; font-weight: 600; line-height: 1.15; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; color: var(--green-700); }
+@media (min-width: 1200px) {
+  .brand { padding: 6px 14px; }
+  .brand__emblem { height: 38px; }
+  .brand__name { font-size: 10.5px; }
+}
 
 .nav { display: none; }
 .nav__list { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
