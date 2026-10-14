@@ -185,7 +185,7 @@
     update();
   });
 
-  /* ---------- Overlay header becomes solid after scrolling ---------- */
+  /* ---------- Overlay header gains a shadow after scrolling ---------- */
   var header = document.querySelector('.site-header--overlay');
   if (header) {
     var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 40); };

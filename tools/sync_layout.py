@@ -15,7 +15,7 @@ Each page marks where they go:
 and can set two attributes on <body>:
 
     data-section="news"    highlights that top-level menu item
-    data-header="overlay"  transparent header over a dark hero (homepage)
+    data-header="overlay"  header fixed over the full-height hero (homepage)
 
 Links pointing at the current file get aria-current="page", and local CSS/JS
 links get a ?v=<hash> so browsers always load the latest version. Run it

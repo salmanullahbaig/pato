@@ -268,14 +268,12 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: var(--header-h); }
 
-/* Overlay variant — sits transparently over a dark hero until the user scrolls */
-.site-header--overlay { position: fixed; inset: 0 0 auto 0; background: transparent; border-color: transparent; backdrop-filter: none; }
-.site-header--overlay:not(.is-scrolled) .nav__link { color: #fff; }
-.site-header--overlay:not(.is-scrolled) .nav-toggle { color: #fff; border-color: rgba(255,255,255,.4); }
+/* Overlay variant (homepage) — fixed over the hero, white from the top like the scrolled state */
+.site-header--overlay { position: fixed; inset: 0 0 auto 0; background: rgba(255,255,255,.96); }
 .site-header.is-scrolled { position: fixed; background: rgba(255,255,255,.96); backdrop-filter: saturate(1.4) blur(12px); border-color: var(--line); box-shadow: var(--shadow-sm); }
 
 /* Logo lockup: the PATO mark (emblem + spaced "PATO") with the full name beside it.
-   No background box: white over the homepage hero, brand colours on white. */
+   No background box: brand colours on the white header, white in the footer. */
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; color: var(--ink-900); text-decoration: none; }
 .brand__mark { display: grid; gap: 3px; width: 40px; }
 .brand__emblem { display: block; width: 100%; height: auto; }
@@ -287,8 +285,6 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
   .brand__pato { font-size: 9px; }
   .brand__name { padding-left: 12px; font-size: 12.5px; }
 }
-.site-header--overlay:not(.is-scrolled):not(.menu-open):not(:has(.nav__item:hover .mega)) .brand,
-.site-header--overlay:not(.is-scrolled):not(.menu-open):not(:has(.nav__item:hover .mega)) .brand__name,
 .site-footer .brand, .site-footer .brand__name { color: #fff; border-color: rgba(255, 255, 255, .35); }
 
 .nav { display: none; }
@@ -313,8 +309,6 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
   border: 0; border-radius: var(--r-sm); background: none; color: var(--ink-900); cursor: pointer;
 }
 .nav__trigger:hover { color: var(--green-700); }
-.site-header--overlay:not(.is-scrolled) .nav__trigger { color: #fff; }
-.site-header--overlay:has(.nav__item:hover .mega) .nav__trigger, .site-header--overlay.menu-open .nav__trigger { color: var(--ink-900); }
 .nav__chev { width: 14px; height: 14px; opacity: .7; transition: transform .2s var(--ease); }
 .nav__trigger[aria-expanded="true"] .nav__chev, .nav__item.is-open .nav__chev { transform: rotate(180deg); }
 
@@ -366,8 +360,6 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 .mega__links a:hover { color: var(--green-700); }
 
 /* Transparent homepage header turns solid while a menu is open */
-.site-header--overlay:has(.nav__item:hover .mega), .site-header--overlay.menu-open { background: #fff; border-color: var(--line); }
-.site-header--overlay:has(.nav__item:hover .mega) .nav__link, .site-header--overlay.menu-open .nav__link { color: var(--ink-900); }
 
 .header-actions { display: flex; align-items: center; gap: var(--sp-3); }
 .header-actions .btn { display: none; }
