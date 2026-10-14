@@ -185,11 +185,23 @@
     update();
   });
 
-  /* ---------- Overlay header gains a shadow after scrolling ---------- */
-  var header = document.querySelector('.site-header--overlay');
-  if (header) {
-    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 40); };
+  /* ---------- Header hides while scrolling down, returns on scroll up ----------
+     Stays put while a menu is open or keyboard focus is inside it. The homepage's
+     overlay header also gains a shadow once the page has scrolled.      */
+  if (siteHeader) {
+    var overlay = siteHeader.classList.contains('site-header--overlay');
+    var lastY = window.scrollY;
+    var onScroll = function () {
+      var y = window.scrollY;
+      if (overlay) siteHeader.classList.toggle('is-scrolled', y > 40);
+      if (Math.abs(y - lastY) < 6) return;              // ignore tiny jitters
+      var f = document.activeElement;
+      var busy = siteHeader.classList.contains('menu-open') || (siteHeader.contains(f) && f.matches(':focus-visible'));
+      siteHeader.classList.toggle('is-hidden', y > lastY && y > siteHeader.offsetHeight && !busy);
+      lastY = y;
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    siteHeader.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) siteHeader.classList.remove('is-hidden'); });
     onScroll();
   }
 
