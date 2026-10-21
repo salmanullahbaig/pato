@@ -1,6 +1,6 @@
 {
  "_comment": "PATO member register, imported from the public Members Directory A-Z on pato.org.pk (October 2026). To add a member, copy an entry; id is the URL slug (unique). Verify searches patoNo, licenceNo and name.",
- "updated": "2026-10-05",
+ "updated": "2026-10-21",
  "source": "https://www.pato.org.pk/members-directory/",
  "members": [
   {
@@ -1786,9 +1786,14 @@
    ],
    "whatsapp": null,
    "emails": [
-    "najeeb@himalayanholidays.pk"
+    "najeeb@himalayanholidays.com.pk"
    ],
-   "website": "http://www.himalayanholidays.pk"
+   "website": "https://www.himalayanholidays.com.pk",
+   "keywords": [
+    "Treks and Tours",
+    "Trekking",
+    "Tours"
+   ]
   },
   {
    "id": "hindukush-explorers-pvt-ltd",

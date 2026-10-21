@@ -61,8 +61,11 @@
     if (!q) return true;
     var digits = q.replace(/^pato/, '');
     if (/^\d+$/.test(digits) && m.patoNo === +digits) return true;
-    var hay = norm(m.name) + ' ' + norm(m.city) + ' ' + norm(m.licenceNo) + ' ' + norm(m.contact);
-    return q.split(/\s+/).every(function (w) { return hay.indexOf(norm(w)) !== -1; });
+    var hay = norm(m.name) + ' ' + norm(m.city) + ' ' + norm(m.licenceNo) + ' ' + norm(m.contact) + ' ' +
+              (m.keywords || []).map(norm).join(' ');
+    // "and" / "&" are skipped so "Treks and Tours" also finds "Treks & Tours"
+    return q.split(/\s+/).map(norm).filter(function (w) { return w && w !== 'and'; })
+      .every(function (w) { return hay.indexOf(w) !== -1; });
   }
 
   function filtered() {
