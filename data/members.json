@@ -1,6 +1,6 @@
 {
  "_comment": "PATO member register, imported from the public Members Directory A-Z on pato.org.pk (October 2026). To add a member, copy an entry; id is the URL slug (unique). Verify searches patoNo, licenceNo and name.",
- "updated": "2026-10-21",
+ "updated": "2026-12-25",
  "source": "https://www.pato.org.pk/members-directory/",
  "members": [
   {
@@ -980,7 +980,7 @@
    "emails": [
     "info@clickpakistan.org"
    ],
-   "website": "http://clickoakistan.org"
+   "website": "https://clickpakistan.org"
   },
   {
    "id": "cosmos-travels-pvt-ltd",
