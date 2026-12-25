@@ -146,7 +146,7 @@
     var id = new URLSearchParams(location.search).get('id');
     var $ = function (s) { return document.getElementById(s); };
 
-    /* Body blocks → HTML: '## ' heading, '- ' bullets (grouped), else paragraph */
+    /* Body blocks → HTML: '## ' heading, '- ' bullets (grouped), '![caption](path)' image, else paragraph */
     var bodyHtml = function (p) {
       var out = '', inList = false;
       blocks(p).forEach(function (b) {
@@ -158,6 +158,11 @@
           return;
         }
         if (inList) { out += '</ul>'; inList = false; }
+        var img = /^!\[(.*)\]\((\S+)\)$/.exec(b);
+        if (img) {
+          out += '<figure class="post-inline-figure"><img src="' + P.esc(img[2]) + '" alt="' + P.esc(img[1]) + '" loading="lazy"><figcaption>' + P.esc(img[1]) + '</figcaption></figure>';
+          return;
+        }
         out += b.indexOf('## ') === 0 ? '<h2>' + P.esc(b.slice(3)) + '</h2>' : '<p>' + P.esc(b) + '</p>';
       });
       return out + (inList ? '</ul>' : '');

@@ -307,6 +307,11 @@ def body_html(p):
         if in_list:
             out.append("</ul>")
             in_list = False
+        img = re.match(r"!\[(.*)\]\((\S+)\)$", b)
+        if img:
+            out.append('<figure class="post-inline-figure"><img src="%s" alt="%s" loading="lazy">'
+                       '<figcaption>%s</figcaption></figure>' % (esc(img.group(2)), esc(img.group(1)), esc(img.group(1))))
+            continue
         out.append("<h2>%s</h2>" % esc(b[3:]) if b.startswith("## ") else "<p>%s</p>" % esc(b))
     if in_list:
         out.append("</ul>")

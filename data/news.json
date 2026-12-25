@@ -2,6 +2,25 @@
   "_comment": "News, notices and events (news.html, news-post.html, homepage). Newest date appears first. To add a post: copy one, give it a unique id (used in the URL) and a date (YYYY-MM-DD). category: news | notice | event. body is a list of blocks: a plain string is a paragraph, '## ' starts a subheading, '- ' starts a bullet (consecutive bullets form one list). image: path to a .webp or .jpg file. Sources: pato.org.pk Elections, Press Release and homepage notices.",
   "posts": [
     {
+      "id": "pato-meets-md-ptdc-tour-guide-training",
+      "category": "news",
+      "date": "2026-12-25",
+      "title": "PATO Delegation Meets MD PTDC to Strengthen Tourism Promotion and Professional Training Across Pakistan",
+      "excerpt": "PATO Vice Chairman Arif Hussain and Senior Executive Committee Member Nazeem Ullah Baig met MD PTDC Aftab Ur Rehman Rana, offering support for PTDC's nationwide programme to train more than 3,000 tour guides.",
+      "image": "images/news/pato-ptdc-meeting-group.webp",
+      "imageAlt": "The PATO delegation with MD PTDC Mr. Aftab Ur Rehman Rana and Hunza Arts Council President Mr. Sherbaz Kaleem in Islamabad",
+      "body": [
+        "Islamabad: Vice Chairman of the Pakistan Association of Tour Operators (PATO), Mr. Arif Hussain, accompanied by Senior Executive Committee Member Mr. Nazeem Ullah Baig, met with Managing Director Pakistan Tourism Development Corporation (PTDC), Mr. Aftab Ur Rehman Rana, at his office in Islamabad. Mr. Sherbaz Kaleem, President of Hunza Arts Council, was also present during the meeting.",
+        "During the meeting, Mr. Hussain and Mr. Baig appreciated the recent efforts and initiatives undertaken by the MD PTDC, particularly his vision for promoting Pakistan's tourism potential through stronger public-private partnerships, professional development, and capacity-building initiatives.",
+        "The PATO delegation particularly welcomed PTDC's initiative to launch a nationwide training programme aimed at training more than 3,000 tour guides across Pakistan. The initiative was recognised as an important step towards improving professional standards, enhancing the quality of tourism services, and developing a skilled workforce for the country's growing tourism industry.",
+        "![The PATO delegation in discussion with MD PTDC Mr. Aftab Ur Rehman Rana at his office in Islamabad](images/news/pato-ptdc-meeting-discussion.webp)",
+        "Expressing PATO's keen interest in supporting this initiative, Mr. Arif Hussain stated that PATO would provide PTDC with a list of active tour guides from Gilgit-Baltistan to facilitate their inclusion in the nationwide training programme. PATO also offered its operational and logistical support to facilitate the smooth implementation of the training programme in the region.",
+        "The delegation emphasised that investing in the skills and professional capacity of local tour guides is essential for improving visitor experiences, creating better employment opportunities, and strengthening community-based tourism, particularly in the country's northern regions.",
+        "PATO reaffirmed its commitment to working closely with PTDC and other relevant stakeholders to promote Pakistan as an international tourism destination, strengthen industry standards, empower local communities, and create sustainable economic opportunities through tourism.",
+        "The meeting reflected a shared commitment towards stronger public-private collaboration for the long-term development and promotion of Pakistan's tourism industry."
+      ]
+    },
+    {
       "id": "office-bearers-take-charge-2026",
       "category": "news",
       "date": "2026-10-01",
